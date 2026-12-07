@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html data-page-node-id="3zYR2LLSEvkMXbj7aM8UVj" lang="zh-CN">
+<head data-page-node-id="1knmq4JmIa7hrKgItpiBTl">
+<script data-page-node-id="Fa13XenuNAWVyNDRdifoWR" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="YOdk0l4D53WsehxtIhy3M2" charset="UTF-8">
+<meta data-page-node-id="tKfJ2J6bcNo4RXPfOeU3OC" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="PpSE3kwSmeUBwX6OzO4tKg" data-pnid-children="uRFqqPHMtucJo17pNkzsqh">拾时 · 校园技能时间银行</title>
+<style data-page-node-id="grJevo0V7EZ8qptlnmlDYJ" data-pnid-children="rCgqnShGkYsJ6RqCxezeti">
+  :root {
+    --bg: #f3f7f5;
+    --card: #ffffff;
+    --ink: #1c2e28;
+    --ink2: #6d8078;
+    --green: #0f8a70;
+    --green-deep: #0a6b57;
+    --green-light: #e7f5ef;
+    --accent: #ef9f28;
+    --accent-soft: #fff4e3;
+    --line: #e3ece7;
+    --radius: 16px;
+    --sh-sm: 0 2px 10px rgba(20,64,50,.05);
+    --sh-md: 0 12px 30px rgba(20,64,50,.10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--ink); min-height: 100vh;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; transition: background .2s, color .2s, transform .15s, box-shadow .2s, border-color .2s; }
+  button:active { transform: scale(.97); }
+  input, select, textarea { font-family: inherit; }
+  ::selection { background: #bfe6d9; color: #0a5c4a; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+  /* ---------- 顶栏 ---------- */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    max-width: 1080px; margin: 0 auto; padding: 11px 20px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: .3px; }
+  .logo .mark {
+    width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #0f8a70, #42cba6); color: #fff; font-size: 17px;
+    box-shadow: 0 5px 14px rgba(15,138,112,.32);
+  }
+  .logo small { display: block; font-size: 10px; color: var(--ink2); font-weight: 500; letter-spacing: .8px; }
+  .tabs { display: flex; gap: 3px; flex: 1; }
+  .tabs button {
+    background: transparent; color: var(--ink2); font-size: 14px; font-weight: 500;
+    padding: 8px 16px; border-radius: 18px;
+  }
+  .tabs button:hover { background: var(--green-light); color: var(--green); }
+  .tabs button.active { background: var(--green); color: #fff; box-shadow: 0 4px 12px rgba(15,138,112,.25); }
+  .user-box { display: flex; align-items: center; gap: 10px; }
+  .coins-pill {
+    background: var(--accent-soft); color: #b8741a; font-size: 13px; font-weight: 700;
+    padding: 6px 14px; border-radius: 16px; border: 1px solid #f6dfb6;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .role-switch {
+    background: var(--green-light); color: var(--green); font-size: 13px;
+    padding: 7px 14px; border-radius: 16px; font-weight: 600;
+  }
+  .role-switch:hover { background: #d7f0e6; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 80px; }
+  .view { display: none; }
+  .view.active { display: block; animation: viewIn .38s cubic-bezier(.2,.7,.3,1) both; }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- 首页 hero ---------- */
+  .hero {
+    background: linear-gradient(120deg, #0c6b58 0%, #0f8a70 48%, #3fc5a1 100%);
+    border-radius: 22px; padding: 34px 38px; color: #fff; position: relative;
+    overflow: hidden; margin-bottom: 22px; box-shadow: 0 16px 40px rgba(15,138,112,.26);
+  }
+  .hero::before {
+    content: ''; position: absolute; width: 320px; height: 320px; border-radius: 50%;
+    right: -90px; top: -150px; background: radial-gradient(circle, rgba(255,255,255,.16), transparent 70%);
+  }
+  .hero::after {
+    content: ''; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+    right: 120px; bottom: -160px; background: radial-gradient(circle, rgba(255,255,255,.10), transparent 70%);
+  }
+  .hero h1 { font-size: 26px; margin-bottom: 12px; letter-spacing: .3px; position: relative; }
+  .hero p { font-size: 13.5px; opacity: .92; line-height: 1.85; max-width: 540px; position: relative; }
+  .hero .clock {
+    position: absolute; right: 34px; top: 50%; transform: translateY(-50%);
+    font-size: 96px; opacity: .16; line-height: 1;
+  }
+  .hero .cta {
+    display: inline-block; margin-top: 20px; background: #fff; color: var(--green-deep);
+    font-weight: 700; font-size: 13.5px; padding: 10px 24px; border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.14); position: relative;
+  }
+  .hero .cta:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.2); }
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .stat-card {
+    background: var(--card); border-radius: 14px; padding: 16px 18px;
+    border: 1px solid var(--line); box-shadow: var(--sh-sm);
+    position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s;
+  }
+  .stat-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, var(--green), #5fd3b1); opacity: .8;
+  }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+  .stat-card b { display: block; font-size: 22px; color: var(--green-deep); letter-spacing: .3px; }
+  .stat-card span { font-size: 12px; color: var(--ink2); }
+  .stat-card .sic { font-size: 17px; float: right; opacity: .78; }
+
+  /* ---------- 筛选栏 ---------- */
+  .toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .chips { display: flex; gap: 7px; flex-wrap: wrap; flex: 1; }
+  .chips button {
+    background: #fff; border: 1px solid var(--line); color: var(--ink2);
+    font-size: 13px; padding: 7px 16px; border-radius: 16px; box-shadow: var(--sh-sm);
+  }
+  .chips button:hover { border-color: var(--green); color: var(--green); }
+  .chips button.active { background: var(--green); border-color: var(--green); color: #fff; box-shadow: 0 4px 12px rgba(15,138,112,.24); }
+  .search {
+    display: flex; align-items: center; gap: 7px; background: #fff;
+    border: 1px solid var(--line); border-radius: 18px; padding: 8px 15px; box-shadow: var(--sh-sm);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .search:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-light); }
+  .search input { border: none; outline: none; width: 150px; font-size: 13.5px; background: transparent; color: var(--ink); }
+  .search input::placeholder { color: #a6b5ae; }
+  .search { flex: none; }
+  .search .s-clear {
+    background: transparent; color: #9eb0a8; font-size: 11px; line-height: 1;
+    width: 18px; height: 18px; border-radius: 50%; display: none; flex: none;
+    place-items: center; padding: 0;
+  }
+  .search .s-clear:hover { background: var(--green-light); color: var(--green); }
+  .search.has-value .s-clear { display: grid; }
+  .select-mini {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 8px 12px; font-size: 13px; color: var(--ink2); box-shadow: var(--sh-sm);
+    outline: none; cursor: pointer; appearance: none; -webkit-appearance: none;
+  }
+  .select-mini:hover { border-color: var(--green); color: var(--green); }
+  .select-mini:focus { border-color: var(--green); color: var(--green); box-shadow: 0 0 0 3px var(--green-light); }
+  .chips button .chip-n { font-style: normal; font-size: 11px; opacity: .6; margin-left: 4px; font-weight: 500; }
+  .chips button.active .chip-n { opacity: .88; }
+  .hits-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 12.5px; color: var(--ink2); margin: 0 0 14px; min-height: 18px;
+  }
+  .hits-bar b { color: var(--green-deep); font-size: 13.5px; }
+  .hits-bar .kw {
+    background: var(--green-light); color: var(--green-deep);
+    border-radius: 8px; padding: 2px 8px; font-weight: 600;
+  }
+  .hits-bar .lnk {
+    background: transparent; color: var(--green); font-size: 12.5px;
+    padding: 0 2px; text-decoration: underline; text-underline-offset: 3px;
+  }
+  mark { background: #ffe6b0; color: #8a5a00; border-radius: 3px; padding: 0 1px; }
+  .rate-show { color: var(--accent); font-size: 12.5px; letter-spacing: 1px; white-space: nowrap; }
+  .empty .row { margin-top: 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .grid.no-anim .svc { animation: none; }
+  .btn-primary {
+    background: var(--green); color: #fff; font-size: 13.5px; font-weight: 600;
+    padding: 10px 22px; border-radius: 18px; box-shadow: 0 4px 12px rgba(15,138,112,.22);
+  }
+  .btn-primary:hover { background: var(--green-deep); transform: translateY(-1px); box-shadow: 0 7px 18px rgba(15,138,112,.3); }
+  .btn-ghost {
+    background: #fff; border: 1px solid var(--line); color: var(--ink2);
+    font-size: 13px; padding: 9px 17px; border-radius: 16px;
+  }
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); background: var(--green-light); }
+  .btn-sm { font-size: 12.5px; padding: 7px 15px; border-radius: 14px; }
+
+  /* ---------- 服务卡片 ---------- */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .svc {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: var(--sh-sm); position: relative; overflow: hidden;
+    transition: transform .22s, box-shadow .22s, border-color .22s;
+    animation: cardIn .45s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .svc::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green), #66d6b4); opacity: 0; transition: opacity .22s;
+  }
+  .svc:hover { transform: translateY(-4px); box-shadow: var(--sh-md); border-color: #c9e7dc; }
+  .svc:hover::after { opacity: 1; }
+  .svc:nth-child(1){animation-delay:.02s}.svc:nth-child(2){animation-delay:.05s}.svc:nth-child(3){animation-delay:.08s}
+  .svc:nth-child(4){animation-delay:.11s}.svc:nth-child(5){animation-delay:.14s}.svc:nth-child(6){animation-delay:.17s}
+  .svc:nth-child(7){animation-delay:.20s}.svc:nth-child(8){animation-delay:.23s}.svc:nth-child(9){animation-delay:.26s}
+  .svc .top { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+    font-size: 18px; background: var(--green-light); flex: none;
+  }
+  .who { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+  .who b { color: var(--ink); font-size: 13.5px; display: block; }
+  .svc h3 { font-size: 15.5px; line-height: 1.5; }
+  .svc .desc { font-size: 12.5px; color: var(--ink2); line-height: 1.7; flex: 1; }
+  .svc .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; padding: 3px 10px; border-radius: 9px;
+    background: #f2f7f4; color: #5c736a; border: 1px solid #e7f0eb;
+  }
+  .svc .foot {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 2px;
+  }
+  .price { font-size: 12.5px; color: var(--ink2); }
+  .price b { color: var(--accent); font-size: 18px; margin-right: 2px; }
+  .status-badge { font-size: 11px; padding: 3px 10px; border-radius: 9px; font-weight: 600; }
+  .status-online { background: #e8f7f1; color: #0f8a70; }
+  .status-pending { background: #fff5e2; color: #a9721a; }
+  .status-offline { background: #f2f4f3; color: #8a978f; }
+
+  /* ---------- 订单 ---------- */
+  .order {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 20px; margin-bottom: 12px; box-shadow: var(--sh-sm);
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .order:hover { box-shadow: var(--sh-md); }
+  .order .oc { flex: 1; min-width: 200px; }
+  .order h4 { font-size: 14.5px; margin-bottom: 5px; }
+  .order .meta { font-size: 12px; color: var(--ink2); line-height: 1.5; }
+  .step-label { font-size: 12px; color: var(--green); background: var(--green-light);
+                padding: 4px 11px; border-radius: 10px; font-weight: 600; white-space: nowrap; }
+  .empty { text-align: center; color: var(--ink2); padding: 60px 0; font-size: 14px; line-height: 1.8; }
+  .section-title { font-size: 17px; margin: 24px 0 16px; font-weight: 700; }
+  .section-title:first-child { margin-top: 0; }
+
+  /* ---------- 钱包 ---------- */
+  .wallet-card {
+    background: linear-gradient(120deg, #0e4237, #0f8a70 70%, #35b894);
+    color: #fff; border-radius: 20px; padding: 30px 34px; margin-bottom: 24px;
+    box-shadow: 0 14px 34px rgba(15,138,112,.24); position: relative; overflow: hidden;
+  }
+  .wallet-card::after {
+    content: '🪙'; position: absolute; right: 28px; top: 50%; transform: translateY(-50%);
+    font-size: 70px; opacity: .12;
+  }
+  .wallet-card span { font-size: 13px; opacity: .85; }
+  .wallet-card .num { font-size: 44px; font-weight: 800; letter-spacing: 1px; margin: 8px 0 4px; }
+  .wallet-card .sub { font-size: 12px; opacity: .78; }
+  .log {
+    display: flex; align-items: center; gap: 13px; background: #fff;
+    border: 1px solid var(--line); border-radius: 12px; padding: 13px 17px; margin-bottom: 9px;
+    box-shadow: var(--sh-sm);
+  }
+  .log .ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; flex: none; }
+  .log .amt { margin-left: auto; font-weight: 700; font-size: 15px; }
+  .amt.plus { color: var(--green); }
+  .amt.minus { color: #d9534f; }
+  .log .time { font-size: 11.5px; color: var(--ink2); margin-top: 2px; }
+
+  /* ---------- 管理后台 ---------- */
+  .admin-row {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 9px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    box-shadow: var(--sh-sm);
+  }
+  .admin-row .ac { flex: 1; min-width: 180px; }
+  .admin-row h4 { font-size: 14px; margin-bottom: 4px; }
+  .admin-row .m { font-size: 12px; color: var(--ink2); }
+
+  /* ---------- 我的 ---------- */
+  .profile {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+    display: flex; gap: 20px; align-items: center; margin-bottom: 18px; box-shadow: var(--sh-sm);
+  }
+  .profile .big-avatar {
+    width: 66px; height: 66px; border-radius: 19px; display: grid; place-items: center;
+    font-size: 32px; background: var(--green-light); flex: none;
+  }
+  .profile h2 { font-size: 20px; }
+  .profile .p-meta { font-size: 12.5px; color: var(--ink2); margin-top: 6px; line-height: 1.7; }
+  .stars { color: var(--accent); font-size: 14px; letter-spacing: 1px; }
+
+  /* ---------- 弹窗 ---------- */
+  .modal {
+    position: fixed; inset: 0; background: rgba(16,32,27,.5); z-index: 80;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  }
+  .modal.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 20px; padding: 28px 30px; width: 100%; max-width: 460px;
+    max-height: 90vh; overflow: auto; box-shadow: 0 24px 60px rgba(10,40,30,.28);
+    animation: modalIn .28s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+  .modal-card h3 { font-size: 18px; margin-bottom: 18px; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12.5px; color: var(--ink2); margin-bottom: 6px; font-weight: 500; }
+  .field input, .field select, .field textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 13px; font-size: 13.5px; outline: none; background: #fbfdfc; color: var(--ink);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--green); background: #fff; box-shadow: 0 0 0 3px var(--green-light);
+  }
+  .field textarea { resize: vertical; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+  .rate-stars { font-size: 28px; letter-spacing: 5px; cursor: pointer; color: #dfe5e2; line-height: 1.2; }
+  .rate-stars span { transition: transform .15s, color .15s; display: inline-block; }
+  .rate-stars span:hover { transform: scale(1.18); }
+  .rate-stars .on { color: var(--accent); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 18px);
+    background: #172c25; color: #fff; font-size: 13.5px; padding: 12px 24px;
+    border-radius: 22px; opacity: 0; pointer-events: none; transition: .3s cubic-bezier(.2,.7,.3,1);
+    z-index: 200; box-shadow: 0 10px 30px rgba(0,0,0,.25); max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .tabs { order: 4; width: 100%; overflow-x: auto; }
+    .nav { flex-wrap: wrap; }
+  }
+  @media (max-width: 580px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding: 26px 22px; }
+    .hero .clock { font-size: 62px; right: 16px; }
+    .hero h1 { font-size: 21px; }
+    .profile { flex-direction: column; text-align: center; }
+    .toolbar .search { flex: 1 1 100%; }
+    .search input { width: 100%; flex: 1; }
+    .select-mini { flex: none; }
+    .stat-card b { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body data-page-node-id="9baFLR92SaxnHpjQFaDSh3">
+
+<header data-page-node-id="uZkJdax5MwtPGwuJZBpHVn">
+  <div data-page-node-id="vv0HXvirqUPJUFW792xm2k" class="nav">
+    <div data-page-node-id="LE1anDzhNkJMG8Nf9EwEOD" class="logo">
+      <span data-page-node-id="qQOWCOgYH5QoUPwS7BwJsp" class="mark"><!--pnid:v9jZUNBpDfWJq1CYlouP4m-->⏳</span>
+      <span data-page-node-id="fLLusHC5vHkoYpvw2cBMDM"><!--pnid:4ldmSURmAQkBXI60qWcTAL-->拾时<small data-page-node-id="hDcQAbM9pWfzsB9NBqUdzY"><!--pnid:J8sqfGyoN4Ll1SCWoCxZDX-->校园技能时间银行</small></span>
+    </div>
+    <div data-page-node-id="8KTZk1NnmFlzs4JmMN4Qh7" class="tabs" id="tabs"></div>
+    <div data-page-node-id="EtSiOAdYp022uqV07BzQp6" class="user-box">
+      <span data-page-node-id="TyHHQYikxyc3iXtuhtjAMT" class="coins-pill" id="coinPill"><!--pnid:ZWwUYBWh8OQcJ50TluKZn7-->🪙 0</span>
+      <button data-page-node-id="TUCUb9bqjzYE7Mz6zx4PKY" class="role-switch" id="roleBtn" onclick="switchRole()"><!--pnid:RKDP8Up9nfql9Ow2JtgvwH-->学生视角</button>
+    </div>
+  </div>
+</header>
+
+<div data-page-node-id="A4nhhqlOPCYnTXTz4YNO0P" class="wrap">
+  <!--pnid:bPExxnlgbxYePE8hobUZ0q--><!-- 技能广场 -->
+  <div data-page-node-id="JPXUtOpoXuqzbU2fednEE5" class="view active" id="view-market">
+    <div data-page-node-id="eN9sZZGDslTQVsxdSk58yP" class="hero">
+      <span data-page-node-id="nazXJBRAXA3Absjb4aAirc" class="clock"><!--pnid:svhksYqZjoGJr7fwv65uME-->⏰</span>
+      <h1 data-page-node-id="Ec2n0L924i9k8jFlS0Iuqk"><!--pnid:atSIVgoJviSVm1DQ5lD0hu-->你的 1 小时，可以换别人的 1 小时</h1>
+      <p data-page-node-id="3eO30PC10bHD9xzYFXHUZN"><!--pnid:wPLj9wonJcSax7HfqghXFe-->时间银行不流通金钱，只流通时间。帮别人修电脑、教吉他、代取快递，赚取时间币；再用时间币兑换别人能教你的技能。</p>
+      <button data-page-node-id="wpT8Ru56pzzF2mxkOxUGHm" class="cta" onclick="openPublish()"><!--pnid:0E6ddJqDcZizkbeVq31m8W-->＋ 发布我的技能</button>
+    </div>
+    <div data-page-node-id="dvEbo5efArNqRSxBnnehSI" class="stat-row" id="statRow"></div>
+    <div data-page-node-id="ry3F3tzAyJZRdEm8eUKLeT" class="toolbar">
+      <div data-page-node-id="zlqd21Ar3vyURkPFurlql4" class="chips" id="chips"></div>
+      <div data-page-node-id="YPN1lpBSg1tj5jAKB6W9PU" class="search" id="searchBox"><!--pnid:7FN2vqWHOS2UCChsI2kjTu-->🔍<input data-page-node-id="TOwjCiDzZiNyaNvhqjUYDq" aria-label="搜索技能、发布者或标签" id="searchInput" oninput="onSearch('market')" onkeydown="onSearchKey(event, 'market')" placeholder="搜索技能／发布者／标签"><button data-page-node-id="Vv7vTbH5Gg0wOS37DroaV7" aria-label="清空搜索" class="s-clear" id="searchClear" onclick="clearSearch('market')" type="button"><!--pnid:NFhQUT7ETDWXI2xhufhyyM-->✕</button></div>
+      <select data-page-node-id="xopm65RqNPnAquPPAQoR7X" aria-label="排序方式" class="select-mini" id="sortSel" onchange="setSort(this.value)">
+        <option data-page-node-id="XYDWzrmsJ1jmRwZRn7Reh3" value="default"><!--pnid:C0gnRRdyGm1v5BzuwbgRcO-->综合排序</option>
+        <option data-page-node-id="Bwciaot0HdZdJjEFoPoK45" value="coin"><!--pnid:INKEwkQ4fSswxdIaDtDAJB-->时间币最少</option>
+        <option data-page-node-id="XxJFeuFhmGByy4Z2cZGrhT" value="mins"><!--pnid:CiHYJqOoKAKGtgiyGvn3PR-->时长最短</option>
+        <option data-page-node-id="UvNCRmeBpCPmH4feALJGTN" value="credit"><!--pnid:9yxRWwTAbqt9Z8ZeTETY8K-->信誉最高</option>
+      </select>
+    </div>
+    <div data-page-node-id="ZYYRV95Es4WQeKXJVqIxBj" class="hits-bar" id="hitsBar"></div>
+    <div data-page-node-id="dJ1rwK4xnX8epgttYXEH5M" class="grid" id="marketGrid"></div>
+  </div>
+
+  <!--pnid:utPLXoRk4F3SGvJ1G7N2XP--><!-- 我的订单 -->
+  <div data-page-node-id="2HrpzE1cniGdekE0L8fXez" class="view" id="view-orders">
+    <h2 data-page-node-id="s08S4S5S4GPhHoISMAmzMQ" class="section-title"><!--pnid:gFXDYQF2tVES33SkXh1fPc-->📋 我的订单</h2>
+    <div data-page-node-id="Io9wluSyJAd7SrQuY64Na0" id="ordersWrap"></div>
+  </div>
+
+  <!--pnid:2pAssqYB2F30VU4OpYburC--><!-- 钱包 -->
+  <div data-page-node-id="axGj2VA1imjaWDh1IhIUKw" class="view" id="view-wallet">
+    <div data-page-node-id="dO3AtJuw2u8ft3tKJKtXJZ" class="wallet-card">
+      <span data-page-node-id="QOBsmdd5RZwy6iS9hEHR2X"><!--pnid:OMSgUMwtatxlipqjDDWuNl-->我的时间币余额</span>
+      <div data-page-node-id="9jhyZacqZOxQrgySn7AzqS" class="num" id="walletNum"><!--pnid:1JduG7fnO11oosFrqayISC-->0</div>
+      <div data-page-node-id="Be65e68xQZLKBsIetudk8l" class="sub"><!--pnid:hOWKv3MJmHhOQS49OmoU4K-->1 时间币 = 30 分钟服务时长 · 提供服务赚取，接受服务消耗</div>
+    </div>
+    <h2 data-page-node-id="YieKFsud7AeAaYKEr7zvJg" class="section-title"><!--pnid:Eis9OiCAQetf3mVA0B1XEk-->收支明细</h2>
+    <div data-page-node-id="H2BFNUOLuUFN3e8bE6R91r" id="logWrap"></div>
+  </div>
+
+  <!--pnid:Xs8Rf7FQEWa1L9o5Qvs1Nl--><!-- 管理后台 -->
+  <div data-page-node-id="n79YTLxOuJuGfzkCNGh0N3" class="view" id="view-admin">
+    <h2 data-page-node-id="t0FlUjW7PBVazxaRpwq7KH" class="section-title"><!--pnid:WxuitNeuPDSdf7LqGMvbXk-->🛠 平台管理（审核与风控）</h2>
+    <div data-page-node-id="CKU0uHAr8rjVKJYQger8TP" class="stat-row" id="adminStats"></div>
+    <h2 data-page-node-id="9FgDizEqKB3KwBum0NYim1" class="section-title"><!--pnid:ei2I2rnrxM7ZPk22kh4xuX-->服务审核与上架</h2>
+    <div data-page-node-id="hCm0ODWXM5UNV7YKGzeDUT" class="toolbar">
+      <div data-page-node-id="vBdpbPFHBvz7mjCwM4wCg5" class="chips" id="adminChips"></div>
+      <div data-page-node-id="1WQYkKpbzJKqmnEX0ru5uv" class="search" id="adminSearchBox"><!--pnid:Y7Afkw8poTT2BlLiHCqc6a-->🔍<input data-page-node-id="zbXHFoxBgC1rVm0YrRV8ny" aria-label="搜索待审核或在架服务" id="adminSearch" oninput="onSearch('admin')" onkeydown="onSearchKey(event, 'admin')" placeholder="搜索服务／发布者"><button data-page-node-id="fMlX8WeUd5xzJHhrKbt61O" aria-label="清空搜索" class="s-clear" id="adminSearchClear" onclick="clearSearch('admin')" type="button"><!--pnid:V4ITavHLbuOjrP3tE4Uaj4-->✕</button></div>
+    </div>
+    <div data-page-node-id="RyemVf0Nje5AOP82C1nIZE" class="hits-bar" id="adminHits"></div>
+    <div data-page-node-id="6jqrMyEzA3X8G80kIYyicT" id="adminList"></div>
+  </div>
+
+  <!--pnid:6r2ZNN9CvsZyeF4xIz1IX8--><!-- 我的 -->
+  <div data-page-node-id="Wunhq2kGQQ5RJUTJIr2xBL" class="view" id="view-me">
+    <div data-page-node-id="iF7bWMwI1iFCsZFjgaPvVw" class="profile">
+      <div data-page-node-id="ejytOC1KnfwjOrCkgqa5EE" class="big-avatar"><!--pnid:2bgUL0wgZvfZECpJW934pn-->🧑‍🎓</div>
+      <div data-page-node-id="09SwGhMoBmmtkOMtOij6c4">
+        <h2 data-page-node-id="LFBima3nF54o69HXdQqASW" id="meName"><!--pnid:x6lrE7LVcVb7CZvZ2G9zxI-->林小满</h2>
+        <div data-page-node-id="B70OOiTPYcoEFPyyuRStIY" class="p-meta" id="meMeta"></div>
+      </div>
+    </div>
+    <div data-page-node-id="t7bSumUjMnFCWKFfY1XLn1" class="stat-row" id="meStats"></div>
+    <h2 data-page-node-id="qW10dKH2K93yHtkCRnxXnI" class="section-title"><!--pnid:Phsp5lzTppDNL999tMdOe9-->我提供的技能</h2>
+    <div data-page-node-id="TGmeLUw8w9Xia0yqtOmUBi" id="meServices"></div>
+  </div>
+</div>
+
+<!--pnid:5TYogs9mYu6UjzTvyZrCcs--><!-- 发布弹窗 -->
+<div data-page-node-id="5p9bWRbqO3zAUMxRvqwlap" class="modal" id="publishModal">
+  <div data-page-node-id="WWWBFoNRNOHqKpCBPi192H" class="modal-card">
+    <h3 data-page-node-id="tGYsrfCzNBYVup9GOcRoDG"><!--pnid:1kDYPmYuUfrix9r6EMqTiz-->发布一项技能服务</h3>
+    <div data-page-node-id="1yRx2LaknyGGFU4s2qYStI" class="field">
+      <label data-page-node-id="Um9WnBaNrgHDFQUjFZHUTN"><!--pnid:yLGLlzswcWDzjf1cdQmnIv-->技能标题</label>
+      <input data-page-node-id="498R6V45xJwJYmESeAnuSh" id="fTitle" placeholder="例如：帮你 1 小时搞定 PPT 排版">
+    </div>
+    <div data-page-node-id="y8SW6W8fcyNksgfQ0ph6nZ" class="field">
+      <label data-page-node-id="MDqXCiynhr0XQescNPI0TK"><!--pnid:i3RgO713kMrcbBtJp1WFrN-->分类</label>
+      <select data-page-node-id="dRan48idrPvOls92mr8nzg" id="fCat">
+        <option data-page-node-id="aR7ycsqM5kaox7mpCgzO18"><!--pnid:kgDy7xiGJTNHrZbU5BaGQC-->学习辅导</option><option data-page-node-id="gUGIrm9EKk5HLpiDKt03Nx"><!--pnid:Edv4lsfEbweR8y5RitIswh-->数码维修</option><option data-page-node-id="12phZ2nSrOu0OWVQVIyd85"><!--pnid:sGCIrkuY1kvJ6tY2a2Bbqq-->生活帮忙</option>
+        <option data-page-node-id="rfxL6PVz9dl9SsJEelYOpd"><!--pnid:Ia7FVKUcBq4TE2FV1DD2HX-->技能教学</option><option data-page-node-id="QQyDx4aYlIQqdczBUENu0e"><!--pnid:Q7Wb7aG5jrn07esKzn2vXg-->创意设计</option><option data-page-node-id="gVeqQ5FE2RQrgtq4kwV4Eq"><!--pnid:6rhYptiuHdGcA1ygybdPbI-->运动健身</option>
+      </select>
+    </div>
+    <div data-page-node-id="Pj1hh29DFkdZg0Et755lbY" class="field">
+      <label data-page-node-id="VYtfU4j3kkxwlXDk2vwo2p"><!--pnid:b2yydR2Hhu09bhR1MzQPO1-->服务时长（分钟）</label>
+      <input data-page-node-id="5mwvn7nXT6ywHuIshwbImM" id="fMins" min="30" step="30" type="number" value="60">
+    </div>
+    <div data-page-node-id="YTTrL73Ojhz0mLdHy74ZWP" class="field">
+      <label data-page-node-id="D7XeD88FYesUQYVW2h8vEt"><!--pnid:51xW0jLKGS2Bv75vi46vT1-->技能说明</label>
+      <textarea data-page-node-id="Tbb0p5jkJVgfsJwMRTXWuH" id="fDesc" placeholder="说说你能提供什么、有什么经验" rows="3"></textarea>
+    </div>
+    <div data-page-node-id="ypm6yPCiYU27Z73E7gNglm" class="modal-actions">
+      <button data-page-node-id="wWyg2bghP1OqDZtgEcLvDj" class="btn-ghost" onclick="closeModal('publishModal')"><!--pnid:OI1Z3PdKvgh6Y6cWaVGq6x-->取消</button>
+      <button data-page-node-id="JM7dRaFLVhF8F5K15xfaRp" class="btn-primary" onclick="submitPublish()"><!--pnid:yVZHOAE58ZYtma0CyRbSQH-->提交审核</button>
+    </div>
+  </div>
+</div>
+
+<!--pnid:TCUCp1yBrHXtMAdkt8MD72--><!-- 评价弹窗 -->
+<div data-page-node-id="k2g0nemKBCUuP8caHcuIt4" class="modal" id="rateModal">
+  <div data-page-node-id="UlOXcoZ32CbT8EGHD66pLe" class="modal-card">
+    <h3 data-page-node-id="kAQTb22NreGbacqr5Nn9qP"><!--pnid:VXBMDafydmlhdhf4K8yE6M-->评价这次服务</h3>
+    <div data-page-node-id="EiTqYZSpjX4t6PhpVLfg1T" class="field">
+      <label data-page-node-id="wG9c3wWVCmR8tKq3jZhbBG"><!--pnid:smbkXp8aKfJVcWFmjzypTI-->服务体验</label>
+      <div data-page-node-id="WGDjIeMlAkUtBgb5ovfnfg" class="rate-stars" id="rateStars">
+        <span data-page-node-id="PZpmwcM2tgZHmzBwKcVT4q" data-v="1"><!--pnid:Lmboyu0Ahpi1Gl4mCPZKT1-->★</span><span data-page-node-id="JXjhxerX1N9ibVmw1P1W5n" data-v="2"><!--pnid:VskaaIIX1SRYA1H3V9YidQ-->★</span><span data-page-node-id="vjaFZGajeIlAPLF1hjSXx3" data-v="3"><!--pnid:v1r5JQ8XXUqp9lhCyZMLiI-->★</span>
+        <span data-page-node-id="oAtWvdZdJkjMkpE8H29nb0" data-v="4"><!--pnid:DmYq1pKl2EmA8egysgkGW7-->★</span><span data-page-node-id="aEgSDVegSCHiUDLQ2y80wy" data-v="5"><!--pnid:2YvwjTmiz8LVNcfPXZQrhE-->★</span>
+      </div>
+    </div>
+    <div data-page-node-id="ucS4TXzkIgx0vPRBjaFVrG" class="field">
+      <label data-page-node-id="qVZ9pmdI0dM5I1xZKOXqPA"><!--pnid:RzX1UFpM7lH1OSAEljmBzc-->评语（选填）</label>
+      <textarea data-page-node-id="lpUd7IVzmfjpxRN5T9iU53" id="rateText" placeholder="说说你的感受" rows="2"></textarea>
+    </div>
+    <div data-page-node-id="RH40mStzWqFkE6RyFK9Jjg" class="modal-actions">
+      <button data-page-node-id="CVuJOv2N0IzSdRxxDYgZqf" class="btn-ghost" onclick="closeModal('rateModal')"><!--pnid:fMQkIFRYW11p7FDpLK9JAO-->取消</button>
+      <button data-page-node-id="ETudufDE3Oy5Sm0awBaKOJ" class="btn-primary" onclick="submitRate()"><!--pnid:r3GkUVLtJJcpF7imcWguN4-->提交评价并结算</button>
+    </div>
+  </div>
+</div>
+
+<div data-page-node-id="wh0bwGxee7AIhiPcAM542p" class="toast" id="toast"></div>
+
+<script data-page-node-id="6AfvUHTXtRCP1ifaKRcQBL" data-pnid-children="Pq0b38jpDQrY2S4ImQbuOx">
+/*!
+ * 拾时 · 校园技能时间银行 — 单文件构建产物，请勿直接编辑。
+ * 源码：src/ 下 15 个模块（data → core → domain → ui → app）
+ * 重新生成：npm run build
+ */
+// ===== src/data/catalog.js (139 行) =====
+/**
+ * 静态目录：分类、种子服务、默认状态、视图与筛选器定义。
+ *
+ * 本文件只包含纯数据与常量，不触碰 DOM / localStorage，
+ * 因此浏览器与 Node 测试环境可以共用同一份定义。
+ *
+ * @module src/data/catalog
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+
+  /** 技能分类。第一项为「全部」，仅用于筛选，不可作为发布分类。 */
+  var CATS = ['全部', '学习辅导', '数码维修', '生活帮忙', '技能教学', '创意设计', '运动健身'];
+
+  /** 当前登录学生（演示用固定身份）。 */
+  var ME = '林小满';
+
+  /** 服务的三种生命周期状态。 */
+  var SERVICE_STATUS = ['online', 'pending', 'offline'];
+
+  var STATUS_TEXT = { online: '在架', pending: '待审核', offline: '已下架' };
+
+  /** 订单状态与展示文案。 */
+  var ORDER_STATUS_TEXT = {
+    waiting: '待确认',
+    doing: '服务进行中',
+    rate: '待评价',
+    done: '已完成',
+    canceled: '已取消',
+  };
+
+  /**
+   * 订单状态机：只允许白名单内的流转，
+   * 避免出现「已完成又被取消」这类脏数据。
+   */
+  var ORDER_TRANSITIONS = {
+    waiting: ['doing', 'canceled'],
+    doing: ['rate', 'canceled'],
+    rate: ['done'],
+    done: [],
+    canceled: [],
+  };
+
+  var VIEWS = [
+    { id: 'market', label: '技能广场' },
+    { id: 'orders', label: '我的订单' },
+    { id: 'wallet', label: '时间钱包' },
+    { id: 'me', label: '我的' },
+  ];
+
+  var ADMIN_VIEWS = [
+    { id: 'admin', label: '管理后台' },
+    { id: 'market', label: '服务总览' },
+    { id: 'orders', label: '订单记录' },
+  ];
+
+  var ORDER_FILTERS = [
+    { id: 'all', label: '全部' },
+    { id: 'active', label: '进行中' },
+    { id: 'rate', label: '待评价' },
+    { id: 'done', label: '已完成' },
+    { id: 'canceled', label: '已取消' },
+  ];
+
+  var ADMIN_FILTERS = [
+    { id: 'all', label: '全部' },
+    { id: 'pending', label: '待审核' },
+    { id: 'online', label: '在架' },
+    { id: 'offline', label: '已下架' },
+  ];
+
+  var SORT_OPTIONS = [
+    { id: 'default', label: '综合排序' },
+    { id: 'coin', label: '时间币最少' },
+    { id: 'mins', label: '时长最短' },
+    { id: 'credit', label: '信誉最高' },
+  ];
+
+  /** 演示用种子服务，首次访问时写入本地状态。 */
+  var SEED_SERVICES = [
+    { id: 1, title: '线性代数考前突击：两小时讲透矩阵与秩', cat: '学习辅导',
+      desc: '数学系大三，带过 6 位同学从挂科边缘到 80+。自带错题本梳理，讲题为主不念书。',
+      provider: '陈知远', avatar: '📐', mins: 120, credit: 4.9, done: 23, tags: ['期末救急', '一对一'], status: 'online' },
+    { id: 2, title: '帮你修电脑：清灰/重装系统/装双系统', cat: '数码维修',
+      desc: '计科实验室助管，三年拆机经验。清灰换硅脂 60 分钟，重装系统含常用软件 90 分钟。',
+      provider: '赵一鸣', avatar: '💻', mins: 60, credit: 4.8, done: 41, tags: ['宿舍上门', '现场'], status: 'online' },
+    { id: 3, title: '吉他入门第一课：C 调 8 个和弦能弹歌', cat: '技能教学',
+      desc: '弹了五年，教过 4 个零基础同学。第一次课就能弹《小情歌》副歌。琴可借。',
+      provider: '苏禾', avatar: '🎸', mins: 90, credit: 5.0, done: 12, tags: ['零基础', '可借琴'], status: 'online' },
+    { id: 4, title: '帮你跑腿：取快递 / 打饭 / 还书一站搞定', cat: '生活帮忙',
+      desc: '基本每天在校园里转，顺路帮忙。2 小时内送达，超时退还时间币。',
+      provider: '王小雨', avatar: '🛵', mins: 30, credit: 4.6, done: 57, tags: ['顺路', '2小时达'], status: 'online' },
+    { id: 5, title: 'PPT 美化：把你的答辩稿变成能看的稿子', cat: '创意设计',
+      desc: '视传专业，做过 8 套答辩 PPT。统一版式、重绘图表、配色校准，不改内容只改观感。',
+      provider: '林小满', avatar: '🎨', mins: 90, credit: 4.9, done: 9, tags: ['答辩', '版式'], status: 'online' },
+    { id: 6, title: '简历诊断：半小时找出你简历的 5 个硬伤', cat: '学习辅导',
+      desc: '拿过 3 个大厂实习 offer，帮同学改过 20+ 份简历。给具体改法，不说空话。',
+      provider: '何一舟', avatar: '📄', mins: 30, credit: 4.7, done: 18, tags: ['求职', '即时'], status: 'online' },
+    { id: 7, title: '陪你练口语：每周两次，纯英文 25 分钟', cat: '技能教学',
+      desc: '雅思 7.5，口语 7。按话题带练，会纠正发音但不打断表达。',
+      provider: '周野', avatar: '🗣️', mins: 60, credit: 4.8, done: 15, tags: ['雅思', '长期'], status: 'online' },
+    { id: 8, title: '篮球陪练：投篮姿势纠正 + 半场对抗', cat: '运动健身',
+      desc: '校队替补后卫。帮你改投篮手型和出手点，也可陪打半场。',
+      provider: '马小飞', avatar: '🏀', mins: 60, credit: 4.5, done: 7, tags: ['球场', '陪练'], status: 'online' },
+    { id: 9, title: '帮忙拍摄毕业照：手机也能拍出片', cat: '创意设计',
+      desc: '有稳定器和补光灯，会找校园里人少的机位。含简单后期调色 10 张。',
+      provider: '许嘉言', avatar: '📷', mins: 90, credit: 4.9, done: 11, tags: ['毕业季', '含后期'], status: 'online' },
+  ];
+
+  var DEFAULT_STATE = {
+    coins: 12,
+    credit: 4.9,
+    services: SEED_SERVICES,
+    orders: [],
+    logs: [
+      { type: 'in', amount: 3, note: '新用户注册奖励', time: '初始' },
+      { type: 'in', amount: 9, note: '提供「PPT 美化」服务收入', time: '初始' },
+    ],
+  };
+
+  TS.catalog = {
+    CATS: CATS,
+    ME: ME,
+    SEED_SERVICES: SEED_SERVICES,
+    DEFAULT_STATE: DEFAULT_STATE,
+    SERVICE_STATUS: SERVICE_STATUS,
+    STATUS_TEXT: STATUS_TEXT,
+    ORDER_STATUS_TEXT: ORDER_STATUS_TEXT,
+    ORDER_TRANSITIONS: ORDER_TRANSITIONS,
+    VIEWS: VIEWS,
+    ADMIN_VIEWS: ADMIN_VIEWS,
+    ORDER_FILTERS: ORDER_FILTERS,
+    ADMIN_FILTERS: ADMIN_FILTERS,
+    SORT_OPTIONS: SORT_OPTIONS,
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/core/text.js (142 行) =====
+/**
+ * 文本工具：HTML 转义、关键词高亮、多词匹配、数字/日期格式化。
+ *
+ * 安全约定：任何进入 innerHTML 的字符串都必须先过 esc()，
+ * 高亮一律走 hl()（先转义再包 <mark>），搜索词永远不会成为注入点。
+ *
+ * @module src/core/text
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+
+  var ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  var ESC_RE = /[&<>"']/g;
+  var MAX_MARKS = 60;
+
+  /**
+   * HTML 转义。null / undefined 统一转为空串，避免 "null" 上屏。
+   * @param {*} v
+   * @returns {string}
+   */
+  function esc(v) {
+    return String(v == null ? '' : v).replace(ESC_RE, function (c) { return ESC_MAP[c]; });
+  }
+
+  /**
+   * 把查询串切成小写关键词（空格分隔，忽略空词）。
+   * @param {string} q
+   * @returns {string[]}
+   */
+  function tokenize(q) {
+    return String(q == null ? '' : q).trim().toLowerCase().split(/\s+/).filter(Boolean);
+  }
+
+  /**
+   * 高亮命中的关键词。先转义再包 <mark>，因此对 HTML 片段也安全。
+   * 命中次数有上限，避免病态输入导致的长循环。
+   *
+   * @param {*} text 原始文本
+   * @param {string} q 查询串
+   * @returns {string} 可直接插入 innerHTML 的 HTML 片段
+   */
+  function hl(text, q) {
+    var t = esc(text);
+    var kw = esc(String(q == null ? '' : q).trim());
+    if (!kw) return t;
+    var needle = kw.toLowerCase();
+    var out = '';
+    var rest = t;
+    var guard = 0;
+    var pos = rest.toLowerCase().indexOf(needle);
+    while (pos !== -1 && guard < MAX_MARKS) {
+      out += rest.slice(0, pos) + '<mark>' + rest.slice(pos, pos + kw.length) + '</mark>';
+      rest = rest.slice(pos + kw.length);
+      pos = rest.toLowerCase().indexOf(needle);
+      guard += 1;
+    }
+    return out + rest;
+  }
+
+  /**
+   * 多关键词「全部命中」匹配（AND 语义）。
+   * @param {string[]} fields 参与检索的字段值
+   * @param {string} q 查询串
+   * @returns {boolean}
+   */
+  function matchAll(fields, q) {
+    var words = tokenize(q);
+    if (!words.length) return true;
+    var hay = fields.filter(function (x) { return x != null; }).join(' ').toLowerCase();
+    return words.every(function (w) { return hay.indexOf(w) > -1; });
+  }
+
+  /**
+   * 保留一位小数；非法值返回全角短横，避免 NaN 上屏。
+   * @param {*} v
+   * @returns {string}
+   */
+  function fmt1(v) {
+    var n = Number(v);
+    return Number.isFinite(n) ? n.toFixed(1) : '—';
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /**
+   * MM/DD 日期格式（与页面其余文案一致）。
+   * @param {Date|number|string} d
+   * @returns {string}
+   */
+  function fmtDate(d) {
+    var dt = d instanceof Date ? d : new Date(d);
+    if (isNaN(dt.getTime())) return '—';
+    return pad2(dt.getMonth() + 1) + '/' + pad2(dt.getDate());
+  }
+
+  /**
+   * 数值区间收敛（含非法值兜底）。
+   * @param {*} v
+   * @param {number} lo
+   * @param {number} hi
+   * @param {number} fallback
+   * @returns {number}
+   */
+  function clampNumber(v, lo, hi, fallback) {
+    var n = Number(v);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.min(hi, Math.max(lo, n));
+  }
+
+  /**
+   * 防抖包装。计时器通过 root 注入，便于测试环境替换。
+   * @param {Function} fn
+   * @param {number} ms
+   * @returns {{call: Function, cancel: Function}}
+   */
+  function debounce(fn, ms) {
+    var timer = null;
+    return {
+      call: function (arg) {
+        if (timer) root.clearTimeout(timer);
+        timer = root.setTimeout(function () { timer = null; fn(arg); }, ms);
+      },
+      cancel: function () {
+        if (timer) { root.clearTimeout(timer); timer = null; }
+      },
+    };
+  }
+
+  TS.text = {
+    esc: esc,
+    hl: hl,
+    tokenize: tokenize,
+    matchAll: matchAll,
+    fmt1: fmt1,
+    fmtDate: fmtDate,
+    clampNumber: clampNumber,
+    debounce: debounce,
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/core/pricing.js (114 行) =====
+/**
+ * 计价与信誉规则：时间币换算、时长规范化、预占额度、信誉滑动平均。
+ *
+ * 这里是全站唯一的「钱」相关规则来源，UI 与业务动作都只能调用本模块，
+ * 避免同一个换算在多个地方各写一遍导致口径不一致。
+ *
+ * @module src/core/pricing
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+
+  /** 1 时间币 = 30 分钟服务时长。 */
+  var SLOT_MINUTES = 30;
+  /** 服务时长下限 / 上限 / 默认值（分钟）。 */
+  var MIN_MINUTES = 30;
+  var MAX_MINUTES = 480;
+  var DEFAULT_MINUTES = 60;
+  /** 信誉分更新权重：新评价占 20%。 */
+  var CREDIT_WEIGHT = 0.2;
+
+  /**
+   * 服务时长 → 时间币价格。向上口径至少 1 币，避免免费服务。
+   * @param {number} mins
+   * @returns {number} 正整数
+   */
+  function coinsOf(mins) {
+    var m = Number(mins);
+    if (!Number.isFinite(m) || m <= 0) return 1;
+    return Math.max(1, Math.round(m / SLOT_MINUTES));
+  }
+
+  /**
+   * 把任意输入规范成合法的服务时长：按 30 分钟取整，限制在 30–480。
+   * 非法输入（空值、"abc"、负数）回落到默认 60 分钟。
+   * @param {*} raw
+   * @returns {number}
+   */
+  function clampMinutes(raw) {
+    var m = parseFloat(raw);
+    if (!Number.isFinite(m)) return DEFAULT_MINUTES;
+    var snapped = Math.round(m / SLOT_MINUTES) * SLOT_MINUTES;
+    return Math.min(MAX_MINUTES, Math.max(MIN_MINUTES, snapped));
+  }
+
+  /** 未结算订单状态，这些订单的时间币需要预占。 */
+  var RESERVED_STATUS = ['waiting', 'doing', 'rate'];
+
+  /**
+   * 已被「未结算订单」占用的时间币总额。
+   * @param {Array<{status: string, coins: number}>} orders
+   * @returns {number}
+   */
+  function reservedCoins(orders) {
+    return (orders || []).reduce(function (sum, o) {
+      if (!o || RESERVED_STATUS.indexOf(o.status) === -1) return sum;
+      var c = Number(o.coins);
+      return sum + (Number.isFinite(c) ? c : 0);
+    }, 0);
+  }
+
+  /**
+   * 可用于新预约的时间币余额（总收入 - 预占）。
+   * @param {number} coins 余额
+   * @param {Array} orders 订单列表
+   * @returns {number}
+   */
+  function availableCoins(coins, orders) {
+    var c = Number(coins);
+    if (!Number.isFinite(c)) c = 0;
+    return Math.max(0, c - reservedCoins(orders));
+  }
+
+  function round1(n) { return Math.round(n * 10) / 10; }
+
+  /**
+   * 信誉分滑动平均（旧权重 80% + 新评价 20%）。
+   * @param {number} current 当前信誉分
+   * @param {number} score 新评价 1–5
+   * @returns {number} 一位小数
+   */
+  function nextCredit(current, score) {
+    var c = Number.isFinite(Number(current)) ? Number(current) : 5;
+    var s = Number.isFinite(Number(score)) ? Number(score) : 5;
+    return round1(c * (1 - CREDIT_WEIGHT) + s * CREDIT_WEIGHT);
+  }
+
+  /**
+   * 服务自身的信誉分更新权重更保守（旧 90% + 新 10%）。
+   * @param {number} current
+   * @param {number} score
+   * @returns {number}
+   */
+  function nextServiceCredit(current, score) {
+    var c = Number.isFinite(Number(current)) ? Number(current) : 5;
+    var s = Number.isFinite(Number(score)) ? Number(score) : 5;
+    return round1(c * 0.9 + s * 0.1);
+  }
+
+  TS.price = {
+    SLOT_MINUTES: SLOT_MINUTES,
+    MIN_MINUTES: MIN_MINUTES,
+    MAX_MINUTES: MAX_MINUTES,
+    DEFAULT_MINUTES: DEFAULT_MINUTES,
+    coinsOf: coinsOf,
+    clampMinutes: clampMinutes,
+    reservedCoins: reservedCoins,
+    availableCoins: availableCoins,
+    nextCredit: nextCredit,
+    nextServiceCredit: nextServiceCredit,
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/core/sort.js (48 行) =====
+/**
+ * 排序策略表。
+ *
+ * 每种排序都返回新数组（不改入参），并带二级比较键保证结果稳定，
+ * 这样同一份数据在多次渲染下顺序一致，不会一刷新就跳。
+ *
+ * @module src/core/sort
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+  var price = TS.price;
+
+  function num(v, fallback) {
+    var n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  /** 各排序策略的比较函数，default 为保持原始顺序。 */
+  var COMPARATORS = {
+    coin: function (a, b) {
+      return price.coinsOf(a.mins) - price.coinsOf(b.mins) || num(a.mins, 0) - num(b.mins, 0) || a.id - b.id;
+    },
+    mins: function (a, b) {
+      return num(a.mins, 0) - num(b.mins, 0) || a.id - b.id;
+    },
+    credit: function (a, b) {
+      return num(b.credit, 0) - num(a.credit, 0) || num(b.done, 0) - num(a.done, 0) || a.id - b.id;
+    },
+  };
+
+  /**
+   * 按策略排序。
+   * @param {Array} list 原始服务列表
+   * @param {string} sort 策略 id（default / coin / mins / credit）
+   * @returns {Array} 新数组
+   */
+  function sortList(list, sort) {
+    var arr = (list || []).slice();
+    var cmp = COMPARATORS[sort];
+    if (cmp) arr.sort(cmp);
+    return arr;
+  }
+
+  TS.sort = { sortList: sortList, COMPARATORS: COMPARATORS };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/core/store.js (115 行) =====
+/**
+ * 状态持久化：读取时做结构校验，写入时做失败降级。
+ *
+ * 两个真实场景驱动了这个设计：
+ * 1. 内嵌预览 / 隐私模式下 localStorage 可能直接抛错 —— 降级为内存态，
+ *    页面功能不受影响，只是刷新后丢失；
+ * 2. 用户可能改过旧版本的本地数据 —— 逐字段校验，坏字段回落默认值，
+ *    而不是整份抛弃或让 NaN 传播到界面上。
+ *
+ * @module src/core/store
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+
+  /** 存储键沿用旧名，保证已有用户的本地数据不丢。 */
+  var STORE_KEY = 'timeshop_state';
+
+  /** 深拷贝（状态里只有纯 JSON 数据）。 */
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  /** 纯内存实现，作为 storage 不可用时的替身。 */
+  function memoryStorage() {
+    var map = {};
+    return {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(map, k) ? map[k] : null; },
+      setItem: function (k, v) { map[k] = String(v); },
+      removeItem: function (k) { delete map[k]; },
+      __memory: true,
+    };
+  }
+
+  /**
+   * 探测可用的 localStorage，不可用则返回内存实现。
+   * 只有「能真正写进去再删掉」才算可用，仅判断存在性不够。
+   * @param {object} win
+   * @returns {object} 具备 getItem/setItem/removeItem 的对象
+   */
+  function resolveStorage(win) {
+    try {
+      var s = win.localStorage;
+      var probe = '__ts_probe__';
+      s.setItem(probe, '1');
+      s.removeItem(probe);
+      return s;
+    } catch (e) {
+      return memoryStorage();
+    }
+  }
+
+  function isArray(v) { return Object.prototype.toString.call(v) === '[object Array]'; }
+
+  /**
+   * 校验并修补状态。坏字段回落默认值，服务项过滤掉无 id 的脏数据。
+   * @param {*} raw 解析后的对象
+   * @param {object} base 默认状态
+   * @returns {object} 合法状态
+   */
+  function sanitize(raw, base) {
+    if (!raw || typeof raw !== 'object') return clone(base);
+    if (!isArray(raw.services)) return clone(base);
+    var coins = Number(raw.coins);
+    var credit = Number(raw.credit);
+    return {
+      coins: Number.isFinite(coins) ? coins : base.coins,
+      credit: Number.isFinite(credit) ? credit : base.credit,
+      services: raw.services.filter(function (s) { return s && s.id != null; }),
+      orders: isArray(raw.orders) ? raw.orders.filter(function (o) { return o && o.id != null; }) : [],
+      logs: isArray(raw.logs) ? raw.logs : [],
+    };
+  }
+
+  /**
+   * 读取状态。任何异常都回落到默认状态。
+   * @param {object} storage
+   * @param {object} base 默认状态
+   * @returns {object}
+   */
+  function loadState(storage, base) {
+    try {
+      var raw = storage && storage.getItem(STORE_KEY);
+      if (!raw) return clone(base);
+      return sanitize(JSON.parse(raw), base);
+    } catch (e) {
+      return clone(base);
+    }
+  }
+
+  /**
+   * 写入状态。失败只返回 false，由调用方决定是否提示，绝不抛错打断业务。
+   * @param {object} storage
+   * @param {object} state
+   * @returns {boolean} 是否写入成功
+   */
+  function saveState(storage, state) {
+    try {
+      storage.setItem(STORE_KEY, JSON.stringify(state));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  TS.store = {
+    STORE_KEY: STORE_KEY,
+    clone: clone,
+    memoryStorage: memoryStorage,
+    resolveStorage: resolveStorage,
+    sanitize: sanitize,
+    loadState: loadState,
+    saveState: saveState,
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/domain/services.js (183 行) =====
+/**
+ * 服务域：列表筛选（前台 / 后台共用一条管道）、发布校验、预约前置校验。
+ *
+ * 这里的函数不碰 DOM、不写 localStorage，返回值是结构化的结果对象，
+ * 页面只负责把结果翻译成文案。测试因此可以断言「为什么失败」而不只是「失败了」。
+ *
+ * @module src/domain/services
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+  var text = TS.text;
+  var price = TS.price;
+  var sort = TS.sort;
+  var catalog = TS.catalog;
+
+  /** 标题长度上限。 */
+  var TITLE_MAX = 40;
+  /** 说明长度上限。 */
+  var DESC_MAX = 200;
+
+  /**
+   * 参与检索的字段（标题 / 说明 / 发布者 / 分类 / 标签）。
+   * 早期版本漏了分类，导致搜「数码维修」搜不到，这里显式补齐。
+   * @param {object} s
+   * @returns {string[]}
+   */
+  function searchableFields(s) {
+    return [s.title, s.desc, s.provider, s.cat, (s.tags || []).join(' ')];
+  }
+
+  /**
+   * 单条服务是否命中关键词（多词 AND）。
+   * @param {object} s
+   * @param {string} q
+   * @returns {boolean}
+   */
+  function matchesQuery(s, q) {
+    return text.matchAll(searchableFields(s), q);
+  }
+
+  /**
+   * 技能广场列表：学生视角只看到在架服务 → 分类 → 关键词 → 排序。
+   * @param {object} state
+   * @param {object} ui { role, market: { q, cat, sort } }
+   * @returns {Array}
+   */
+  function marketList(state, ui) {
+    var m = ui.market;
+    var list = (state.services || []).filter(function (s) {
+      if (ui.role === 'student' && s.status !== 'online') return false;
+      if (m.cat && m.cat !== '全部' && s.cat !== m.cat) return false;
+      return matchesQuery(s, m.q);
+    });
+    return sort.sortList(list, m.sort);
+  }
+
+  /**
+   * 后台列表：状态筛选 → 关键词。后台不受角色限制，三类状态都要能看到。
+   * @param {object} state
+   * @param {object} ui { admin: { q, status } }
+   * @returns {Array}
+   */
+  function adminList(state, ui) {
+    var a = ui.admin;
+    return (state.services || []).filter(function (s) {
+      if (a.status && a.status !== 'all' && s.status !== a.status) return false;
+      return matchesQuery(s, a.q);
+    });
+  }
+
+  /**
+   * 分类角标数量（只统计在架服务）。
+   * @param {Array} services
+   * @param {string} cat
+   * @returns {number}
+   */
+  function countByCategory(services, cat) {
+    return (services || []).filter(function (s) {
+      return s.status === 'online' && (cat === '全部' || s.cat === cat);
+    }).length;
+  }
+
+  /**
+   * 状态角标数量；'all' 统计全部。
+   * @param {Array} services
+   * @param {string} status
+   * @returns {number}
+   */
+  function countByStatus(services, status) {
+    if (status === 'all') return (services || []).length;
+    return (services || []).filter(function (s) { return s.status === status; }).length;
+  }
+
+  /**
+   * 发布表单校验。返回首个错误字段，便于聚焦对应输入框。
+   *
+   * @param {{title: *, cat: *, mins: *, desc: *}} form 原始表单值
+   * @returns {{ok: boolean, field?: string, message?: string, value?: object}}
+   */
+  function validatePublish(form) {
+    var title = String(form.title == null ? '' : form.title).trim();
+    var cat = String(form.cat == null ? '' : form.cat).trim();
+    var rawDesc = String(form.desc == null ? '' : form.desc).trim();
+
+    if (!title) return { ok: false, field: 'title', message: '请填写技能标题' };
+    if (title.length > TITLE_MAX) {
+      return { ok: false, field: 'title', message: '标题请控制在 ' + TITLE_MAX + ' 字以内' };
+    }
+    if (!cat || cat === '全部' || catalog.CATS.indexOf(cat) === -1) {
+      return { ok: false, field: 'cat', message: '请选择服务分类' };
+    }
+    if (rawDesc.length > DESC_MAX) {
+      return { ok: false, field: 'desc', message: '技能说明请控制在 ' + DESC_MAX + ' 字以内' };
+    }
+    return {
+      ok: true,
+      value: {
+        title: title,
+        cat: cat,
+        mins: price.clampMinutes(form.mins),
+        desc: rawDesc || '这位同学还没有写详细说明，可以先私信沟通～',
+      },
+    };
+  }
+
+  /**
+   * 预约前置校验：服务是否可约 + 可用时间币是否够。
+   *
+   * @param {object} state
+   * @param {object} service
+   * @returns {{ok: boolean, reason?: string, cost?: number, shortfall?: number, free?: number}}
+   */
+  function canBook(state, service) {
+    if (!service) return { ok: false, reason: 'SERVICE_NOT_FOUND' };
+    if (service.status !== 'online') return { ok: false, reason: 'SERVICE_NOT_ONLINE' };
+    var cost = price.coinsOf(service.mins);
+    var free = price.availableCoins(state.coins, state.orders);
+    if (free < cost) {
+      return {
+        ok: false,
+        reason: free > 0 ? 'INSUFFICIENT_COINS' : 'COINS_ALL_RESERVED',
+        cost: cost,
+        free: free,
+        shortfall: cost - free,
+      };
+    }
+    return { ok: true, cost: cost, free: free };
+  }
+
+  /**
+   * 审核状态流转（管理员与本人共用：上架 / 下架 / 通过）。
+   * @param {object} state
+   * @param {number} id
+   * @param {string} status
+   * @returns {{ok: boolean, service?: object, mine?: boolean, reason?: string}}
+   */
+  function setServiceStatus(state, id, status) {
+    if (catalog.SERVICE_STATUS.indexOf(status) === -1) return { ok: false, reason: 'BAD_STATUS' };
+    var found = null;
+    (state.services || []).forEach(function (s) { if (!found && s.id === id) found = s; });
+    if (!found) return { ok: false, reason: 'SERVICE_NOT_FOUND' };
+    found.status = status;
+    return { ok: true, service: found, mine: found.provider === catalog.ME };
+  }
+
+  TS.domain = TS.domain || {};
+  TS.domain.services = {
+    TITLE_MAX: TITLE_MAX,
+    DESC_MAX: DESC_MAX,
+    searchableFields: searchableFields,
+    matchesQuery: matchesQuery,
+    marketList: marketList,
+    adminList: adminList,
+    countByCategory: countByCategory,
+    countByStatus: countByStatus,
+    validatePublish: validatePublish,
+    canBook: canBook,
+    setServiceStatus: setServiceStatus,
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/domain/orders.js (193 行) =====
+/**
+ * 订单域：下单、状态流转、结算、筛选统计。
+ *
+ * 结算规则（全站唯一的扣费入口）：
+ *   - 预约时只校验不扣费，时间币在评价结算时才真正扣除；
+ *   - 未结算订单的时间币被「预占」，防止余额 12 却能连下 10 单；
+ *   - 扣费成功才写收支明细、才更新信誉分，保证账实一致。
+ *
+ * @module src/domain/orders
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+  var catalog = TS.catalog;
+  var price = TS.price;
+  var text = TS.text;
+
+  /** 生成订单号：时间戳 + 自增序号，避免同一毫秒内连续下单撞号。 */
+  var seq = 0;
+  function nextOrderId(now) {
+    seq += 1;
+    return 'o' + now + '-' + seq;
+  }
+
+  function findOrder(state, id) {
+    var found = null;
+    (state.orders || []).forEach(function (o) { if (!found && o.id === id) found = o; });
+    return found;
+  }
+
+  function findService(state, id) {
+    var found = null;
+    (state.services || []).forEach(function (s) { if (!found && s.id === id) found = s; });
+    return found;
+  }
+
+  /**
+   * 订单是否满足筛选条件。
+   * @param {object} o
+   * @param {string} f 筛选 id（all / active / rate / done / canceled）
+   * @returns {boolean}
+   */
+  function matchFilter(o, f) {
+    if (!f || f === 'all') return true;
+    if (f === 'active') return o.status === 'waiting' || o.status === 'doing';
+    return o.status === f;
+  }
+
+  /**
+   * 各筛选器的订单数量，用于角标。
+   * @param {Array} orders
+   * @returns {Object<string, number>}
+   */
+  function filterCounts(orders) {
+    var out = {};
+    catalog.ORDER_FILTERS.forEach(function (f) {
+      out[f.id] = (orders || []).filter(function (o) { return matchFilter(o, f.id); }).length;
+    });
+    return out;
+  }
+
+  /**
+   * 状态是否允许流转（依据状态机白名单）。
+   * @param {object} o
+   * @param {string} next
+   * @returns {boolean}
+   */
+  function canTransition(o, next) {
+    var allowed = catalog.ORDER_TRANSITIONS[o.status];
+    return !!allowed && allowed.indexOf(next) > -1;
+  }
+
+  /**
+   * 下单。校验通过才写入订单，返回结构化结果。
+   *
+   * @param {object} state
+   * @param {number} serviceId
+   * @param {Function} [nowFn] 时钟注入，便于测试
+   * @returns {{ok: boolean, order?: object, reason?: string, cost?: number, shortfall?: number, free?: number}}
+   */
+  function createOrder(state, serviceId, nowFn) {
+    var service = findService(state, serviceId);
+    var check = TS.domain.services.canBook(state, service);
+    if (!check.ok) return check;
+
+    var clock = typeof nowFn === 'function' ? nowFn() : new Date();
+    var order = {
+      id: nextOrderId(clock.getTime()),
+      serviceId: service.id,
+      title: service.title,
+      provider: service.provider,
+      avatar: service.avatar,
+      mins: service.mins,
+      coins: check.cost,
+      status: 'waiting',
+      time: text.fmtDate(clock),
+    };
+    state.orders.push(order);
+    return { ok: true, order: order, cost: check.cost };
+  }
+
+  /**
+   * 推进订单状态。
+   * @param {object} state
+   * @param {string} id
+   * @param {string} next
+   * @param {Function} [nowFn]
+   * @returns {{ok: boolean, order?: object, from?: string, reason?: string}}
+   */
+  function transition(state, id, next, nowFn) {
+    var order = findOrder(state, id);
+    if (!order) return { ok: false, reason: 'ORDER_NOT_FOUND' };
+    if (!canTransition(order, next)) return { ok: false, reason: 'ILLEGAL_TRANSITION', order: order };
+    var from = order.status;
+    order.status = next;
+    if (next === 'canceled') {
+      var clock = typeof nowFn === 'function' ? nowFn() : new Date();
+      order.canceledAt = text.fmtDate(clock);
+    }
+    return { ok: true, order: order, from: from };
+  }
+
+  /**
+   * 评价并结算：扣时间币 → 写明细 → 更新信誉分。
+   *
+   * 顺序上先校验再扣费，任何一步不满足都整体不落地（要么全成，要么不变）。
+   *
+   * @param {object} state
+   * @param {string} id 订单 id
+   * @param {number} score 1–5
+   * @param {Function} [nowFn]
+   * @returns {{ok: boolean, order?: object, coins?: number, reason?: string}}
+   */
+  function settle(state, id, score, nowFn) {
+    var order = findOrder(state, id);
+    if (!order) return { ok: false, reason: 'ORDER_NOT_FOUND' };
+    if (order.status !== 'rate') return { ok: false, reason: 'ORDER_NOT_SETTLEABLE', order: order };
+
+    var cost = Number(order.coins) || 0;
+    if (state.coins < cost) return { ok: false, reason: 'INSUFFICIENT_COINS', order: order };
+
+    var safeScore = text.clampNumber(Math.round(Number(score) || 0), 1, 5, 5);
+    var clock = typeof nowFn === 'function' ? nowFn() : new Date();
+
+    state.coins -= cost;
+    order.status = 'done';
+    order.rate = safeScore;
+    order.settledAt = text.fmtDate(clock);
+    state.logs.push({
+      type: 'out',
+      amount: cost,
+      note: '接受「' + String(order.title).slice(0, 12) + '」服务支出',
+      time: text.fmtDate(clock),
+    });
+    state.credit = price.nextCredit(state.credit, safeScore);
+
+    var service = findService(state, order.serviceId);
+    if (service) {
+      service.done = (Number(service.done) || 0) + 1;
+      service.credit = price.nextServiceCredit(service.credit, safeScore);
+    }
+    return { ok: true, order: order, coins: cost, score: safeScore };
+  }
+
+  /**
+   * 订单统计（概览卡用）。
+   * @param {object} state
+   * @returns {{total: number, done: number, active: number}}
+   */
+  function stats(state) {
+    var orders = state.orders || [];
+    return {
+      total: orders.length,
+      done: orders.filter(function (o) { return o.status === 'done'; }).length,
+      active: orders.filter(function (o) { return matchFilter(o, 'active'); }).length,
+    };
+  }
+
+  TS.domain.orders = {
+    nextOrderId: nextOrderId,
+    findOrder: findOrder,
+    findService: findService,
+    matchFilter: matchFilter,
+    filterCounts: filterCounts,
+    canTransition: canTransition,
+    createOrder: createOrder,
+    transition: transition,
+    settle: settle,
+    stats: stats,
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/domain/actions.js (182 行) =====
+/**
+ * 业务动作编排层：把「领域规则」与「渲染 / 提示」接起来。
+ *
+ * 所有动作统一接收 ctx（{state, ui, save, render, notify}），
+ * 因此测试里可以传入统计用的假 ctx，断言「状态变了没、提示说了什么」，
+ * 而不需要真的有一个浏览器。
+ *
+ * @module src/domain/actions
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+  var catalog = TS.catalog;
+  var services = TS.domain.services;
+  var orders = TS.domain.orders;
+
+  function titleOf(order) { return String(order && order.title ? order.title : '').slice(0, 12); }
+
+  /**
+   * 预约服务。失败时给出可执行的原因，而不是一句「操作失败」。
+   * @param {object} ctx
+   * @param {number} serviceId
+   * @returns {{ok: boolean, order?: object, reason?: string}}
+   */
+  function book(ctx, serviceId) {
+    var res = orders.createOrder(ctx.state, serviceId);
+    if (!res.ok) {
+      var msg;
+      if (res.reason === 'SERVICE_NOT_FOUND') msg = '该服务已不存在，试试刷新';
+      else if (res.reason === 'SERVICE_NOT_ONLINE') msg = '该服务当前不可预约';
+      else if (res.reason === 'COINS_ALL_RESERVED') msg = '时间币已被预约占用，先去提供一项服务赚币吧';
+      else msg = '可用时间币不足（还差 ' + res.shortfall + '），先去提供一项服务赚币吧';
+      ctx.notify(msg);
+      return res;
+    }
+    ctx.save();
+    ctx.render();
+    ctx.notify('已预约「' + titleOf(res.order) + '」，等待确认');
+    return res;
+  }
+
+  /**
+   * 取消预约（仅待确认 / 进行中可取消）。
+   * @param {object} ctx
+   * @param {string} id
+   */
+  function cancelOrder(ctx, id) {
+    var res = orders.transition(ctx.state, id, 'canceled');
+    if (!res.ok) {
+      ctx.notify(res.reason === 'ILLEGAL_TRANSITION' ? '当前状态无法取消' : '订单不存在');
+      return res;
+    }
+    ctx.save();
+    ctx.render();
+    ctx.notify('已取消预约，时间币未扣减');
+    return res;
+  }
+
+  /**
+   * 开始服务。
+   * @param {object} ctx
+   * @param {string} id
+   */
+  function startOrder(ctx, id) {
+    var res = orders.transition(ctx.state, id, 'doing');
+    if (!res.ok) return res;
+    ctx.save();
+    ctx.render();
+    ctx.notify('服务已开始，结束后点击「完成服务」');
+    return res;
+  }
+
+  /**
+   * 完成服务 → 待评价。评价弹窗由调用方（app）负责打开。
+   * @param {object} ctx
+   * @param {string} id
+   */
+  function finishOrder(ctx, id) {
+    var res = orders.transition(ctx.state, id, 'rate');
+    if (!res.ok) return res;
+    ctx.save();
+    ctx.render();
+    return res;
+  }
+
+  /** 评语长度上限，超出截断而不是拒绝（评语是选填项）。 */
+  var COMMENT_MAX = 100;
+
+  /**
+   * 提交评价并结算。
+   *
+   * 评语（选填）随订单落库 —— 早期版本收了这个输入框却直接丢弃，
+   * 属于「界面承诺了但没实现」的缺陷。
+   *
+   * @param {object} ctx
+   * @param {string} id
+   * @param {number} score 1–5
+   * @param {string} [comment] 选填评语
+   */
+  function submitRate(ctx, id, score, comment) {
+    var res = orders.settle(ctx.state, id, score);
+    if (!res.ok) {
+      if (res.reason === 'ORDER_NOT_SETTLEABLE') ctx.notify('该订单已结算，无需重复评价');
+      else if (res.reason === 'INSUFFICIENT_COINS') ctx.notify('余额不足，无法结算');
+      else ctx.notify('订单不存在');
+      return res;
+    }
+    var clean = String(comment == null ? '' : comment).trim();
+    if (clean) res.order.comment = clean.slice(0, COMMENT_MAX);
+    ctx.save();
+    ctx.render();
+    ctx.notify('评价成功，扣除 ' + res.coins + ' 时间币，感谢互相成就');
+    return res;
+  }
+
+  /**
+   * 发布服务（提交后进入待审核）。
+   * @param {object} ctx
+   * @param {{title: *, cat: *, mins: *, desc: *}} form
+   * @returns {{ok: boolean, field?: string, message?: string, service?: object}}
+   */
+  function submitPublish(ctx, form) {
+    var check = services.validatePublish(form);
+    if (!check.ok) {
+      ctx.notify(check.message);
+      return check;
+    }
+    var v = check.value;
+    var service = {
+      id: Date.now(),
+      title: v.title,
+      cat: v.cat,
+      desc: v.desc,
+      provider: catalog.ME,
+      avatar: '🎨',
+      mins: v.mins,
+      credit: ctx.state.credit,
+      done: 0,
+      tags: ['新发布'],
+      status: 'pending',
+    };
+    ctx.state.services.push(service);
+    ctx.save();
+    ctx.render();
+    ctx.notify('已提交审核，通过后会在技能广场上架（可到「我的」查看进度）');
+    return { ok: true, service: service, field: null, message: null };
+  }
+
+  /**
+   * 上架 / 下架 / 审核通过。管理员和本人共用同一入口，文案按归属区分。
+   * @param {object} ctx
+   * @param {number} id
+   * @param {string} status online | pending | offline
+   */
+  function audit(ctx, id, status) {
+    var res = services.setServiceStatus(ctx.state, id, status);
+    if (!res.ok) {
+      ctx.notify(res.reason === 'SERVICE_NOT_FOUND' ? '服务不存在' : '状态不合法');
+      return res;
+    }
+    ctx.save();
+    ctx.render();
+    var msg;
+    if (status === 'online') msg = res.mine ? '已重新上架' : '已通过审核并上架';
+    else if (status === 'offline') msg = res.mine ? '已下架，可随时重新上架' : '已下架该服务';
+    else msg = '已转为待审核';
+    ctx.notify(msg);
+    return res;
+  }
+
+  TS.domain.actions = {
+    book: book,
+    cancelOrder: cancelOrder,
+    startOrder: startOrder,
+    finishOrder: finishOrder,
+    submitRate: submitRate,
+    submitPublish: submitPublish,
+    audit: audit,
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/ui/common.js (86 行) =====
+/**
+ * UI 公共件：DOM 取值、轻提示、弹窗开关、结果条、筛选条。
+ *
+ * 这些是渲染层唯一允许直接接触 DOM 的地方之一；其余 UI 模块都通过这些
+ * 小工具输出 HTML 片段，保证转义与转场行为一致。
+ *
+ * @module src/ui/common
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+  var text = TS.text;
+
+  var TOAST_MS = 2400;
+
+  /**
+   * 按 id 取元素。文档不存在时返回 null，方便测试环境容错。
+   * @param {string} id
+   * @returns {HTMLElement|null}
+   */
+  function $(id) {
+    var doc = root.document;
+    return doc && doc.getElementById ? doc.getElementById(id) : null;
+  }
+
+  /** 轻提示：3 秒内多次调用只重置计时，不叠加。 */
+  function toast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._tm);
+    el._tm = root.setTimeout(function () { el.classList.remove('show'); }, TOAST_MS);
+  }
+
+  /** 关闭弹窗。 */
+  function closeModal(id) {
+    var el = $(id);
+    if (el) el.classList.remove('open');
+  }
+
+  /**
+   * 筛选结果条：共 N 项 · 匹配「关键词」清空搜索 · 空态提示。
+   * @param {string} barId
+   * @param {number} count
+   * @param {string} q 原始关键词（未转义）
+   * @param {string} scope market | admin
+   */
+  function renderHits(barId, count, q, scope) {
+    var bar = $(barId);
+    if (!bar) return;
+    var html = '共 <b>' + count + '</b> 项服务';
+    if (q) {
+      html += ' · 匹配 <span class="kw">' + text.esc(q) + '</span>'
+        + '<button class="lnk" onclick="clearSearch(\'' + scope + '\')">清空搜索</button>';
+    }
+    if (count === 0) html += ' · 换个关键词或分类试试';
+    bar.innerHTML = html;
+  }
+
+  /**
+   * 生成一组筛选按钮（带数量角标）。
+   * @param {Array<{id: string, label: string, count: number}>} items
+   * @param {string} handler 全局函数名，如 setCat
+   * @param {string} activeId 当前选中的 id
+   * @returns {string} HTML 片段
+   */
+  function chipsHtml(items, handler, activeId) {
+    return (items || []).map(function (it) {
+      var active = it.id === activeId ? ' active' : '';
+      return '<button class="' + active.trim() + '" onclick="' + text.esc(handler)
+        + '(\'' + text.esc(it.id) + '\')">' + text.esc(it.label)
+        + '<i class="chip-n">' + (Number(it.count) || 0) + '</i></button>';
+    }).join('');
+  }
+
+  TS.ui = {
+    $: $,
+    toast: toast,
+    closeModal: closeModal,
+    renderHits: renderHits,
+    chipsHtml: chipsHtml,
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/ui/market.js (125 行) =====
+/**
+ * 技能广场渲染：统计卡、分类条、服务卡片、空状态。
+ *
+ * @module src/ui/market
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+  var text = TS.text;
+  var price = TS.price;
+  var catalog = TS.catalog;
+  var svc = TS.domain.services;
+  var ui = TS.ui;
+
+  /** 统计卡：在架服务数 / 可交换时长 / 已完成订单 / 我的信誉分。 */
+  function renderStats(state) {
+    var online = (state.services || []).filter(function (s) { return s.status === 'online'; });
+    var totalHours = Math.round(online.reduce(function (a, s) { return a + (Number(s.mins) || 0); }, 0) / 60);
+    var done = (state.orders || []).filter(function (o) { return o.status === 'done'; }).length;
+    var row = ui.$('statRow');
+    if (!row) return;
+    row.innerHTML = ''
+      + '<div class="stat-card"><span class="sic">📚</span><b>' + online.length + '</b><span>在架技能服务</span></div>'
+      + '<div class="stat-card"><span class="sic">⏳</span><b>' + totalHours + 'h</b><span>可交换时长</span></div>'
+      + '<div class="stat-card"><span class="sic">✅</span><b>' + done + '</b><span>我的已完成订单</span></div>'
+      + '<div class="stat-card"><span class="sic">⭐</span><b>' + text.fmt1(state.credit) + '</b><span>我的信誉分</span></div>';
+  }
+
+  /** 分类条（带在架数量角标）。 */
+  function renderChips(state, uiState) {
+    var el = ui.$('chips');
+    if (!el) return;
+    var items = catalog.CATS.map(function (c) {
+      return { id: c, label: c, count: svc.countByCategory(state.services, c) };
+    });
+    el.innerHTML = ui.chipsHtml(items, 'setCat', uiState.market.cat);
+  }
+
+  /**
+   * 服务卡片。角色为管理员时按钮位置改为状态角标（只读浏览）。
+   * @param {object} s
+   * @param {string} q 关键词（用于高亮）
+   * @param {string} role
+   * @returns {string}
+   */
+  function card(s, q, role) {
+    var tags = (s.tags || []).map(function (t) { return '<span class="tag">' + text.hl(t, q) + '</span>'; }).join('');
+    var foot = role === 'admin'
+      ? '<span class="status-badge status-' + text.esc(s.status) + '">' + text.esc(catalog.STATUS_TEXT[s.status] || s.status) + '</span>'
+      : '<button class="btn-primary btn-sm" onclick="book(' + JSON.stringify(s.id) + ')">预约</button>';
+    return ''
+      + '<div class="svc">'
+      + '  <div class="top">'
+      + '    <div class="avatar">' + text.esc(s.avatar) + '</div>'
+      + '    <div class="who"><b>' + text.hl(s.provider, q) + '</b>信誉 ' + text.fmt1(s.credit) + ' · 完成 ' + (Number(s.done) || 0) + ' 单</div>'
+      + '  </div>'
+      + '  <h3>' + text.hl(s.title, q) + '</h3>'
+      + '  <div class="desc">' + text.hl(s.desc, q) + '</div>'
+      + '  <div class="tags"><span class="tag">' + text.hl(s.cat, q) + '</span>' + tags + '</div>'
+      + '  <div class="foot">'
+      + '    <span class="price"><b>' + price.coinsOf(s.mins) + '</b> 时间币 · ' + (Number(s.mins) || 0) + ' 分钟</span>'
+      + foot
+      + '  </div>'
+      + '</div>';
+  }
+
+  /**
+   * 空状态。区分「关键词无匹配」和「分类为空」，两种情况给的出口不同。
+   * @param {object} uiState
+   * @param {string} q
+   * @returns {string}
+   */
+  function empty(uiState, q) {
+    var catBtn = uiState.market.cat !== '全部'
+      ? '<button class="btn-ghost btn-sm" onclick="setCat(\'全部\')">' + (q ? '查看全部分类' : '回到全部') + '</button>'
+      : '';
+    var row = q
+      ? '<div class="row"><button class="btn-ghost btn-sm" onclick="clearSearch(\'market\')">清空搜索</button>' + catBtn
+        + '<button class="btn-primary btn-sm" onclick="openPublish()">发布一项技能</button></div>'
+      : '<div class="row">' + catBtn + '<button class="btn-primary btn-sm" onclick="openPublish()">发布第一个</button></div>';
+    var head = q ? '🔍 没有找到和「' + text.esc(q) + '」相关的服务' : '🌱 这个分类还没有服务';
+    return '<div class="empty" style="grid-column:1/-1">' + head + row + '</div>';
+  }
+
+  /**
+   * 重绘列表。
+   * @param {object} state
+   * @param {object} uiState
+   * @param {boolean} [quiet] true 表示交互中重绘（关闭入场动画，避免闪烁）
+   */
+  function renderGrid(state, uiState, quiet) {
+    var grid = ui.$('marketGrid');
+    if (!grid) return;
+    var raw = String(uiState.market.q || '').trim();
+    var list = svc.marketList(state, uiState);
+    ui.renderHits('hitsBar', list.length, raw, 'market');
+    if (!list.length) {
+      grid.classList.remove('no-anim');
+      grid.innerHTML = empty(uiState, raw);
+    } else {
+      grid.classList.toggle('no-anim', !!quiet);
+      grid.innerHTML = list.map(function (s) { return card(s, raw, uiState.role); }).join('');
+    }
+    var pill = ui.$('coinPill');
+    if (pill) pill.textContent = '🪙 ' + state.coins;
+  }
+
+  /** 整块重绘（分类条 + 统计 + 列表）。 */
+  function render(state, uiState) {
+    renderChips(state, uiState);
+    renderStats(state);
+    renderGrid(state, uiState, false);
+  }
+
+  TS.ui.market = {
+    render: render,
+    renderChips: renderChips,
+    renderStats: renderStats,
+    renderGrid: renderGrid,
+    card: card,
+    empty: empty,
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/ui/orders.js (82 行) =====
+/**
+ * 我的订单渲染：状态筛选条 + 订单行 + 按状态给出可执行动作。
+ *
+ * @module src/ui/orders
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+  var text = TS.text;
+  var catalog = TS.catalog;
+  var orders = TS.domain.orders;
+  var ui = TS.ui;
+
+  /**
+   * 订单行右侧的动作按钮，由状态机决定，不写死组合。
+   * @param {object} o
+   * @returns {string}
+   */
+  function actionsOf(o) {
+    var id = JSON.stringify(o.id);
+    if (o.status === 'waiting') {
+      return '<button class="btn-primary btn-sm" onclick="startOrder(' + id + ')">确认开始</button>'
+        + '<button class="btn-ghost btn-sm" onclick="cancelOrder(' + id + ')">取消预约</button>';
+    }
+    if (o.status === 'doing') return '<button class="btn-primary btn-sm" onclick="finishOrder(' + id + ')">完成服务</button>';
+    if (o.status === 'rate') return '<button class="btn-primary btn-sm" onclick="openRate(' + id + ')">去评价</button>';
+    return '';
+  }
+
+  /**
+   * 订单行。
+   * @param {object} o
+   * @returns {string}
+   */
+  function row(o) {
+    var rate = Number(o.rate) > 0
+      ? '<span class="rate-show">' + new Array(Math.min(5, Number(o.rate)) + 1).join('★') + '</span>'
+      : '';
+    return ''
+      + '<div class="order">'
+      + '  <div class="avatar">' + text.esc(o.avatar) + '</div>'
+      + '  <div class="oc">'
+      + '    <h4>' + text.esc(o.title) + ' ' + rate + '</h4>'
+      + '    <div class="meta">服务者 ' + text.esc(o.provider) + ' · ' + (Number(o.mins) || 0)
+      + ' 分钟 · ' + (Number(o.coins) || 0) + ' 时间币 · 下单时间 ' + text.esc(o.time) + '</div>'
+      + '  </div>'
+      + '  <span class="step-label">' + text.esc(catalog.ORDER_STATUS_TEXT[o.status] || '未知状态') + '</span>'
+      + actionsOf(o)
+      + '</div>';
+  }
+
+  /**
+   * 渲染整块。没有订单时不显示筛选条（省一层无效交互）。
+   * @param {object} state
+   * @param {object} uiState
+   */
+  function render(state, uiState) {
+    var wrap = ui.$('ordersWrap');
+    if (!wrap) return;
+    var all = state.orders || [];
+    if (!all.length) {
+      wrap.innerHTML = '<div class="empty">还没有订单'
+        + '<div class="row"><button class="btn-primary btn-sm" onclick="switchView(\'market\')">去技能广场逛逛</button></div></div>';
+      return;
+    }
+    var counts = orders.filterCounts(all);
+    var items = catalog.ORDER_FILTERS.map(function (f) {
+      return { id: f.id, label: f.label, count: counts[f.id] };
+    });
+    var filter = uiState.orders.filter;
+    var list = all.filter(function (o) { return orders.matchFilter(o, filter); }).slice().reverse();
+    var body = list.length
+      ? list.map(row).join('')
+      : '<div class="empty">这个筛选下暂时没有订单</div>';
+    wrap.innerHTML = '<div class="toolbar"><div class="chips">'
+      + ui.chipsHtml(items, 'setOrderFilter', filter) + '</div></div>' + body;
+  }
+
+  TS.ui.orders = { render: render, row: row, actionsOf: actionsOf };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/ui/wallet.js (41 行) =====
+/**
+ * 时间钱包渲染：余额卡片 + 收支明细。
+ *
+ * @module src/ui/wallet
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+  var text = TS.text;
+  var ui = TS.ui;
+
+  /**
+   * @param {object} state
+   */
+  function render(state) {
+    var num = ui.$('walletNum');
+    if (num) num.textContent = String(state.coins);
+
+    var wrap = ui.$('logWrap');
+    if (!wrap) return;
+    var logs = state.logs || [];
+    if (!logs.length) {
+      wrap.innerHTML = '<div class="empty">还没有收支记录，完成一次服务交换就会产生明细</div>';
+      return;
+    }
+    wrap.innerHTML = logs.slice().reverse().map(function (l) {
+      var isIn = l.type === 'in';
+      return ''
+        + '<div class="log">'
+        + '  <div class="ico" style="background:' + (isIn ? '#e6f5f0' : '#fdecec') + '">' + (isIn ? '↗' : '↘') + '</div>'
+        + '  <div><div style="font-size:13.5px">' + text.esc(l.note) + '</div>'
+        + '  <div class="time">' + text.esc(l.time) + '</div></div>'
+        + '  <div class="amt ' + (isIn ? 'plus' : 'minus') + '">' + (isIn ? '+' : '-') + (Number(l.amount) || 0) + '</div>'
+        + '</div>';
+    }).join('');
+  }
+
+  TS.ui.wallet = { render: render };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/ui/admin.js (81 行) =====
+/**
+ * 管理后台渲染：概览卡 + 状态筛选条 + 审核行。
+ *
+ * @module src/ui/admin
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+  var text = TS.text;
+  var catalog = TS.catalog;
+  var svc = TS.domain.services;
+  var ui = TS.ui;
+
+  /**
+   * 审核动作按钮：按当前状态给出下一步，避免出现「在架还能点通过」这种无效操作。
+   * @param {object} s
+   * @returns {string}
+   */
+  function auditActions(s) {
+    if (s.status === 'pending') {
+      return '<button class="btn-primary btn-sm" onclick="audit(' + JSON.stringify(s.id) + ',\'online\')">通过</button>';
+    }
+    if (s.status === 'online') {
+      return '<button class="btn-ghost btn-sm" onclick="audit(' + JSON.stringify(s.id) + ',\'offline\')">下架</button>';
+    }
+    return '<button class="btn-ghost btn-sm" onclick="audit(' + JSON.stringify(s.id) + ',\'online\')">重新上架</button>';
+  }
+
+  function renderStats(state) {
+    var st = state.services || [];
+    var row = ui.$('adminStats');
+    if (!row) return;
+    row.innerHTML = ''
+      + '<div class="stat-card"><span class="sic">🟢</span><b>' + svc.countByStatus(st, 'online') + '</b><span>在架服务</span></div>'
+      + '<div class="stat-card"><span class="sic">🕒</span><b>' + svc.countByStatus(st, 'pending') + '</b><span>待审核</span></div>'
+      + '<div class="stat-card"><span class="sic">📦</span><b>' + svc.countByStatus(st, 'offline') + '</b><span>已下架</span></div>'
+      + '<div class="stat-card"><span class="sic">📋</span><b>' + (state.orders || []).length + '</b><span>平台订单总量</span></div>';
+  }
+
+  /**
+   * @param {object} state
+   * @param {object} uiState
+   */
+  function render(state, uiState) {
+    renderStats(state);
+
+    var chips = ui.$('adminChips');
+    var st = state.services || [];
+    if (chips) {
+      var items = catalog.ADMIN_FILTERS.map(function (f) {
+        return { id: f.id, label: f.label, count: svc.countByStatus(st, f.id) };
+      });
+      chips.innerHTML = ui.chipsHtml(items, 'setAdminFilter', uiState.admin.status);
+    }
+
+    var raw = String(uiState.admin.q || '').trim();
+    var list = svc.adminList(state, uiState);
+    ui.renderHits('adminHits', list.length, raw, 'admin');
+
+    var box = ui.$('adminList');
+    if (!box) return;
+    box.innerHTML = list.length ? list.map(function (s) {
+      return ''
+        + '<div class="admin-row">'
+        + '  <div class="avatar">' + text.esc(s.avatar) + '</div>'
+        + '  <div class="ac">'
+        + '    <h4>' + text.hl(s.title, raw) + '</h4>'
+        + '    <div class="m">' + text.hl(s.provider, raw) + ' · ' + text.hl(s.cat, raw)
+        + ' · ' + (Number(s.mins) || 0) + ' 分钟 · 信誉 ' + text.fmt1(s.credit) + '</div>'
+        + '  </div>'
+        + '  <span class="status-badge status-' + text.esc(s.status) + '">'
+        + text.esc(catalog.STATUS_TEXT[s.status] || s.status) + '</span>'
+        + auditActions(s)
+        + '</div>';
+    }).join('') : '<div class="empty">没有符合条件的服务</div>';
+  }
+
+  TS.ui.admin = { render: render, renderStats: renderStats, auditActions: auditActions };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/ui/me.js (69 行) =====
+/**
+ * 「我的」页渲染：个人信息、概览卡、我发布的服务（含上下架）。
+ *
+ * @module src/ui/me
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+  var text = TS.text;
+  var catalog = TS.catalog;
+  var ui = TS.ui;
+
+  function starText(score) {
+    var n = Math.max(0, Math.min(5, Math.round(Number(score) || 0)));
+    return new Array(n + 1).join('★') + new Array(5 - n + 1).join('☆');
+  }
+
+  function render(state) {
+    var mine = (state.services || []).filter(function (s) { return s.provider === catalog.ME; });
+
+    var name = ui.$('meName');
+    if (name) name.textContent = catalog.ME;
+
+    var meta = ui.$('meMeta');
+    if (meta) {
+      meta.innerHTML = '数字媒体艺术 · 大三 &nbsp;|&nbsp; <span class="stars">' + starText(state.credit) + '</span> '
+        + text.fmt1(state.credit) + '<br>擅长：PPT 版式、视觉排版、活动海报';
+    }
+
+    var stats = ui.$('meStats');
+    if (stats) {
+      var onlineMine = mine.filter(function (s) { return s.status === 'online'; }).length;
+      var doneMine = (state.orders || []).filter(function (o) { return o.status === 'done'; }).length;
+      stats.innerHTML = ''
+        + '<div class="stat-card"><span class="sic">🪙</span><b>' + state.coins + '</b><span>时间币余额</span></div>'
+        + '<div class="stat-card"><span class="sic">🎨</span><b>' + onlineMine + '</b><span>我在架服务</span></div>'
+        + '<div class="stat-card"><span class="sic">✅</span><b>' + doneMine + '</b><span>我做过的服务</span></div>'
+        + '<div class="stat-card"><span class="sic">⭐</span><b>' + text.fmt1(state.credit) + '</b><span>信誉分</span></div>';
+    }
+
+    var box = ui.$('meServices');
+    if (!box) return;
+    if (!mine.length) {
+      box.innerHTML = '<div class="empty">你还没有发布服务'
+        + '<div class="row"><button class="btn-primary btn-sm" onclick="openPublish()">发布一项技能</button></div></div>';
+      return;
+    }
+    box.innerHTML = mine.map(function (s) {
+      var id = JSON.stringify(s.id);
+      var toggle = s.status === 'online'
+        ? '<button class="btn-ghost btn-sm" onclick="audit(' + id + ',\'offline\')">下架</button>'
+        : '<button class="btn-ghost btn-sm" onclick="audit(' + id + ',\'online\')">重新上架</button>';
+      return ''
+        + '<div class="order">'
+        + '  <div class="avatar">' + text.esc(s.avatar) + '</div>'
+        + '  <div class="oc"><h4>' + text.esc(s.title) + '</h4>'
+        + '    <div class="meta">' + text.esc(s.cat) + ' · ' + (Number(s.mins) || 0) + ' 分钟 · 已完成 '
+        + (Number(s.done) || 0) + ' 单</div></div>'
+        + '  <span class="status-badge status-' + text.esc(s.status) + '">'
+        + text.esc(catalog.STATUS_TEXT[s.status] || s.status) + '</span>'
+        + toggle
+        + '</div>';
+    }).join('');
+  }
+
+  TS.ui.me = { render: render, starText: starText };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// ===== src/app.js (319 行) =====
+/**
+ * 应用装配层：创建状态、绑定事件、暴露全局入口。
+ *
+ * 为什么要暴露全局函数：模板里的 onclick 是内联属性（来自资料库页面编辑器，
+ * 每个元素带节点 id，不能随意改写结构），因此这里把动作显式挂到全局，
+ * 作为「视图 → 业务」的唯一入口。
+ *
+ * @module src/app
+ */
+(function (root) {
+  'use strict';
+
+  var TS = root.TS || (root.TS = {});
+  var catalog = TS.catalog;
+  var store = TS.store;
+  var text = TS.text;
+  var actions = TS.domain.actions;
+  var UI_TEXT = TS.ui;
+  var marketUI = TS.ui.market;
+  var ordersUI = TS.ui.orders;
+  var walletUI = TS.ui.wallet;
+  var adminUI = TS.ui.admin;
+  var meUI = TS.ui.me;
+
+  /** 运行期状态与视图状态分开存放：一个是要持久化的数据，一个是纯界面偏好。 */
+  var storage = store.resolveStorage(root);
+  var state = store.loadState(storage, catalog.DEFAULT_STATE);
+  var view = {
+    role: 'student',
+    current: 'market',
+    market: { q: '', cat: '全部', sort: 'default' },
+    admin: { q: '', status: 'all' },
+    orders: { filter: 'all' },
+  };
+
+  var persistWarned = false;
+
+  /** 写入本地存储；首次失败时提示一次，之后静默降级。 */
+  function save() {
+    var ok = store.saveState(storage, state);
+    if (!ok && !persistWarned) {
+      persistWarned = true;
+      UI_TEXT.toast('当前环境不支持本地保存，数据只在本次会话有效');
+    }
+    return ok;
+  }
+
+  var ctx = {
+    state: state,
+    ui: view,
+    save: save,
+    render: function () { renderAll(); },
+    notify: function (msg) { UI_TEXT.toast(msg); },
+  };
+
+  // ==================== 渲染 ====================
+
+  function renderTabs() {
+    var tabs = UI_TEXT.$('tabs');
+    if (!tabs) return;
+    var list = view.role === 'admin' ? catalog.ADMIN_VIEWS : catalog.VIEWS;
+    tabs.innerHTML = list.map(function (v) {
+      return '<button class="' + (v.id === view.current ? 'active' : '') + '" onclick="switchView(\''
+        + text.esc(v.id) + '\')">' + text.esc(v.label) + '</button>';
+    }).join('');
+  }
+
+  function renderAll() {
+    var pill = UI_TEXT.$('coinPill');
+    if (pill) pill.textContent = '🪙 ' + state.coins;
+    marketUI.render(state, view);
+    ordersUI.render(state, view);
+    walletUI.render(state);
+    adminUI.render(state, view);
+    meUI.render(state);
+  }
+
+  // ==================== 视图 ====================
+
+  function switchView(id) {
+    var target = UI_TEXT.$('view-' + id);
+    if (!target) return;
+    view.current = id;
+    var nodes = root.document ? root.document.querySelectorAll('.view') : [];
+    for (var i = 0; i < nodes.length; i += 1) nodes[i].classList.remove('active');
+    target.classList.add('active');
+    renderTabs();
+    renderAll();
+    if (root.scrollTo) root.scrollTo(0, 0);
+  }
+
+  function switchRole() {
+    view.role = view.role === 'student' ? 'admin' : 'student';
+    var btn = UI_TEXT.$('roleBtn');
+    if (btn) btn.textContent = view.role === 'student' ? '学生视角' : '管理员视角';
+    switchView(view.role === 'admin' ? 'admin' : 'market');
+    UI_TEXT.toast(view.role === 'admin' ? '已切换到管理员视角' : '已切换到学生视角');
+  }
+
+  // ==================== 检索 ====================
+
+  /** 检索状态按作用域隔离，前台与后台互不干扰。 */
+  function scopeState(scope) { return scope === 'admin' ? view.admin : view.market; }
+  function scopeInput(scope) { return UI_TEXT.$(scope === 'admin' ? 'adminSearch' : 'searchInput'); }
+  function scopeBox(scope) { return UI_TEXT.$(scope === 'admin' ? 'adminSearchBox' : 'searchBox'); }
+  function scopeRender(scope) {
+    if (scope === 'admin') adminUI.render(state, view);
+    else marketUI.renderGrid(state, view, true);
+  }
+
+  function syncSearchBox(scope) {
+    var box = scopeBox(scope);
+    var input = scopeInput(scope);
+    if (box && input) box.classList.toggle('has-value', !!input.value);
+  }
+
+  // 防抖 + 只重绘列表：不再每敲一个字就重建分类条与统计卡，卡片也不反复重播入场动画
+  var searchDebounce = {
+    market: text.debounce(function () { scopeRender('market'); }, 120),
+    admin: text.debounce(function () { scopeRender('admin'); }, 120),
+  };
+
+  function onSearch(scope) {
+    var input = scopeInput(scope);
+    if (!input) return;
+    scopeState(scope).q = input.value;
+    syncSearchBox(scope);
+    (searchDebounce[scope] || searchDebounce.market).call(scope);
+  }
+
+  function onSearchKey(e, scope) {
+    if (e.key === 'Escape') { e.preventDefault(); clearSearch(scope); return; }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      (searchDebounce[scope] || searchDebounce.market).cancel();
+      scopeRender(scope);
+    }
+  }
+
+  function clearSearch(scope) {
+    var input = scopeInput(scope);
+    scopeState(scope).q = '';
+    if (input) { input.value = ''; if (input.focus) input.focus(); }
+    syncSearchBox(scope);
+    (searchDebounce[scope] || searchDebounce.market).cancel();
+    scopeRender(scope);
+  }
+
+  function setCat(cat) {
+    if (catalog.CATS.indexOf(cat) === -1) return;
+    view.market.cat = cat;
+    marketUI.renderChips(state, view);
+    marketUI.renderGrid(state, view, true);
+  }
+
+  function setSort(sort) {
+    var known = catalog.SORT_OPTIONS.some(function (o) { return o.id === sort; });
+    view.market.sort = known ? sort : 'default';
+    marketUI.renderGrid(state, view, true);
+  }
+
+  function setAdminFilter(status) {
+    view.admin.status = status;
+    adminUI.render(state, view);
+  }
+
+  function setOrderFilter(filter) {
+    view.orders.filter = filter;
+    ordersUI.render(state, view);
+  }
+
+  // ==================== 评价弹窗 ====================
+
+  var rateTargetId = null;
+  var rateValue = 5;
+
+  function paintStars() {
+    var box = UI_TEXT.$('rateStars');
+    if (!box) return;
+    var stars = box.children || [];
+    for (var i = 0; i < stars.length; i += 1) {
+      stars[i].classList.toggle('on', Number(stars[i].dataset.v) <= rateValue);
+    }
+  }
+
+  function openRate(id) {
+    rateTargetId = id;
+    rateValue = 5;
+    paintStars();
+    var input = UI_TEXT.$('rateText');
+    if (input) input.value = '';
+    var modal = UI_TEXT.$('rateModal');
+    if (modal) modal.classList.add('open');
+  }
+
+  function submitRate() {
+    var box = UI_TEXT.$('rateText');
+    var res = actions.submitRate(ctx, rateTargetId, rateValue, box ? box.value : '');
+    rateTargetId = null;
+    if (res.ok || res.reason === 'ORDER_NOT_SETTLEABLE') UI_TEXT.closeModal('rateModal');
+    return res;
+  }
+
+  // ==================== 发布弹窗 ====================
+
+  function openPublish() {
+    var title = UI_TEXT.$('fTitle');
+    var desc = UI_TEXT.$('fDesc');
+    var mins = UI_TEXT.$('fMins');
+    if (title) title.value = '';
+    if (desc) desc.value = '';
+    if (mins) mins.value = String(TS.price.DEFAULT_MINUTES);
+    var modal = UI_TEXT.$('publishModal');
+    if (modal) modal.classList.add('open');
+    root.setTimeout(function () { if (title && title.focus) title.focus(); }, 60);
+  }
+
+  function submitPublish() {
+    var form = {
+      title: (UI_TEXT.$('fTitle') || {}).value,
+      cat: (UI_TEXT.$('fCat') || {}).value,
+      mins: (UI_TEXT.$('fMins') || {}).value,
+      desc: (UI_TEXT.$('fDesc') || {}).value,
+    };
+    var res = actions.submitPublish(ctx, form);
+    if (!res.ok) {
+      var field = UI_TEXT.$(res.field === 'cat' ? 'fCat' : (res.field === 'desc' ? 'fDesc' : 'fTitle'));
+      if (field && field.focus) field.focus();
+      return res;
+    }
+    UI_TEXT.closeModal('publishModal');
+    return res;
+  }
+
+  // ==================== 全局入口（供模板内联 onclick 调用）====================
+
+  var exports = {
+    // 视图
+    switchView: switchView,
+    switchRole: switchRole,
+    // 检索与筛选
+    onSearch: onSearch,
+    onSearchKey: onSearchKey,
+    clearSearch: clearSearch,
+    setCat: setCat,
+    setSort: setSort,
+    setAdminFilter: setAdminFilter,
+    setOrderFilter: setOrderFilter,
+    // 弹窗
+    openPublish: openPublish,
+    submitPublish: submitPublish,
+    openRate: openRate,
+    submitRate: submitRate,
+    closeModal: UI_TEXT.closeModal,
+    // 业务动作
+    book: function (id) { return actions.book(ctx, id); },
+    cancelOrder: function (id) { return actions.cancelOrder(ctx, id); },
+    startOrder: function (id) { return actions.startOrder(ctx, id); },
+    finishOrder: function (id) {
+      var res = actions.finishOrder(ctx, id);
+      if (res.ok) openRate(id);
+      return res;
+    },
+    audit: function (id, status) { return actions.audit(ctx, id, status); },
+    // 渲染
+    renderAll: renderAll,
+    renderTabs: renderTabs,
+  };
+
+  Object.keys(exports).forEach(function (k) { root[k] = exports[k]; });
+
+  /** 星级点击绑定（模板里是普通 span，没有内联事件）。 */
+  function bindStars() {
+    var box = UI_TEXT.$('rateStars');
+    if (!box || !box.children) return;
+    var stars = box.children;
+    for (var i = 0; i < stars.length; i += 1) {
+      stars[i].addEventListener('click', function (ev) {
+        rateValue = Number(ev.currentTarget.dataset.v) || 5;
+        paintStars();
+      });
+    }
+  }
+
+  /** 遮罩点击 + Esc 关闭弹窗。 */
+  function bindDismiss() {
+    if (!root.document) return;
+    var modals = root.document.querySelectorAll('.modal');
+    for (var i = 0; i < modals.length; i += 1) {
+      modals[i].addEventListener('click', function (ev) {
+        if (ev.target === ev.currentTarget) ev.currentTarget.classList.remove('open');
+      });
+    }
+    root.document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      var open = root.document.querySelectorAll('.modal.open');
+      for (var j = 0; j < open.length; j += 1) open[j].classList.remove('open');
+    });
+  }
+
+  function boot() {
+    bindStars();
+    bindDismiss();
+    renderTabs();
+    renderAll();
+  }
+
+  TS.app = {
+    state: state,
+    view: view,
+    ctx: ctx,
+    boot: boot,
+    api: exports,
+    storage: storage,
+  };
+
+  boot();
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+</body>
+</html>
